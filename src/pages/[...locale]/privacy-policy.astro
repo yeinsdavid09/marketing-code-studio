@@ -1,0 +1,74 @@
+---
+// Privacy policy, kept at the original site's URL (/privacy-policy).
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { locales, localeSegment, type Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+export const getStaticPaths = (() =>
+  locales.map((locale) => ({
+    params: { locale: localeSegment(locale) },
+    props: { locale },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const policy = await getEntry('legal', `${locale}/privacy-policy`);
+if (!policy) throw new Error(`Missing src/content/legal/${locale}/privacy-policy.md`);
+
+const { Content } = await render(policy);
+const ui = useTranslations(locale);
+const updated = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(policy.data.actualizado);
+---
+
+<Base locale={locale} title={policy.data.titulo} description={policy.data.descripcion}>
+  <article class="legal mx-auto max-w-3xl px-6 pt-32 pb-24">
+    <h1 class="font-display text-4xl text-primary sm:text-5xl">{policy.data.titulo}</h1>
+    <p class="mt-4 text-sm text-muted-foreground">
+      {ui.lastUpdated} <time datetime={policy.data.actualizado.toISOString().slice(0, 10)}>{updated}</time>
+    </p>
+    <div class="mt-10">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal :global(h2) {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+    font-weight: 650;
+    font-stretch: 112%;
+    color: var(--foreground);
+  }
+  .legal :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .legal :global(p),
+  .legal :global(ul) {
+    margin-top: 1rem;
+    line-height: 1.75;
+    color: var(--muted-foreground);
+  }
+  .legal :global(ul) {
+    padding-left: 1.25rem;
+    list-style: square;
+  }
+  .legal :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .legal :global(li::marker) {
+    color: var(--primary);
+  }
+  .legal :global(strong) {
+    color: var(--foreground);
+  }
+  .legal :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+</style>

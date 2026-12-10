@@ -1,0 +1,22 @@
+seo:
+  titulo: Nosotros
+  descripcion: Marketing Code Studio es un equipo de narradores digitales y arquitectos de experiencias en línea con sede en Fort Lauderdale, FL.
+cabecera:
+  titulo: Más allá del marketing
+  parrafos:
+    - En Marketing Code Studio vamos más allá de las expectativas de la transformación digital. Creemos que cada estrategia y cada solución abren una ventana hacia superar metas. Nos sumergimos en la historia única de cada marca y nos aseguramos de que se cuente de forma poderosa y distintiva en el universo digital.
+    - Nuestra pasión por la innovación y la excelencia nos impulsa hacia soluciones creativas que destacan. Nos define el impacto que generamos, impulsando el crecimiento de nuestros clientes y enriqueciendo la comunidad digital. Medimos nuestro éxito por el cambio real que logramos.
+  imagen: ../../../assets/uploads/about-team.jpg
+  imagen_alt: Cuatro colegas revisan documentos alrededor de una mesa de madera en un espacio cálido
+pilares:
+  titulo: Lo que nos mueve
+  items:
+    - icono: flask
+      titulo: Nuestra esencia
+      texto: Somos narradores digitales, arquitectos de experiencias en línea que capturan la esencia de tu marca y conectan emocionalmente con tu audiencia.
+    - icono: leadership
+      titulo: Innovación constante
+      texto: Nuestra pasión por la innovación nos impulsa a explorar nuevos horizontes, adoptar tecnologías emergentes y crear soluciones que marcan la diferencia.
+    - icono: target
+      titulo: Impacto real
+      texto: Nos enfocamos en resultados tangibles para nuestros clientes. Desde más visibilidad hasta más ventas, medimos nuestro éxito por el tuyo.

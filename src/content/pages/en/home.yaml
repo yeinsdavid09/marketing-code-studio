@@ -1,28 +1,99 @@
+seo:
+  titulo: Marketing, Social Media & Software Studio
+  descripcion: Digital marketing, social media management, software development and workflow automation for brands that want to grow online.
 hero:
-  titulo: Ut enim ad minim veniam
-  subtitulo: Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  cta: Ut enim ad minim
-  fondo: ../../../assets/uploads/hero-placeholder.png
-  fondo_alt: Placeholder image
-planes:
-  - nombre: Lorem
-    precio: 100000
-    destacado: false
-    beneficios:
-      - Ut enim ad minim veniam
-      - Quis nostrud exercitation
-  - nombre: Ipsum
-    precio: 250000
-    destacado: true
-    beneficios:
-      - Ut enim ad minim veniam
-      - Quis nostrud exercitation
-      - Ullamco laboris nisi
-  - nombre: Dolor
-    precio: 400000
-    destacado: false
-    beneficios:
-      - Ut enim ad minim veniam
-      - Quis nostrud exercitation
-      - Ullamco laboris nisi
-      - Aliquip ex ea commodo
+  lema: We unite creativity with results
+  titulo: Make your brand shine in the digital market
+  subtitulo: Digital marketing, social media, software and automation under one roof. Tell us about your brand and we will show you where to start.
+  cta_instagram: Message us on Instagram
+  cta_whatsapp: Chat on WhatsApp
+  imagen: ../../../assets/uploads/hero-studio.jpg
+  imagen_alt: Man working on a laptop at a wooden desk in a dark, warmly lit studio
+servicios:
+  titulo: Solutions for digital success
+  intro: Pick what your brand needs today. Every project starts with a conversation about your goals.
+  items:
+    - ancla: digital-marketing
+      icono: chart
+      nombre: Digital Marketing
+      frase: Reach the people already looking for what you offer.
+      texto: Tailored campaigns, search engine optimization and analytics that connect your brand with audiences eager for what you offer. We plan, launch and measure, so every dollar has a job.
+      incluye:
+        - Targeted ad campaigns
+        - SEO that brings organic traffic
+        - Analytics and clear reports
+        - Brand and content strategy
+      imagen: ../../../assets/uploads/service-marketing.jpg
+      imagen_alt: Hands holding a tablet with bar charts next to a monitor showing data
+      mensaje_whatsapp: Hi! I'm interested in Digital Marketing for my brand.
+    - ancla: social-media
+      icono: share
+      nombre: Social Media Management
+      frase: Connect, communicate, convert.
+      texto: We bring your social media to life with strategies that resonate, content that delights and a community that grows, all managed by people who understand your brand.
+      incluye:
+        - Content strategy and calendar
+        - Post, carousel and reel design
+        - Community management
+        - Growth and engagement reports
+      imagen: ../../../assets/uploads/service-social.jpg
+      imagen_alt: Hands using a smartphone to photograph coffee products on a table
+      mensaje_whatsapp: Hi! I'm interested in Social Media Management for my brand.
+    - ancla: software-development
+      icono: computer
+      nombre: Software Development
+      frase: Imagine, create, launch.
+      texto: From landing pages that capture attention to online stores that sell, we turn ideas into fast, custom digital products built with current technology and a creative eye.
+      incluye:
+        - Landing pages and websites
+        - E-commerce stores
+        - Custom web applications
+        - Fast, search-ready builds
+      imagen: ../../../assets/uploads/service-software.jpg
+      imagen_alt: Laptop showing code on a dark desk
+      mensaje_whatsapp: Hi! I'm interested in Software Development for my project.
+    - ancla: workflow-automation
+      icono: workflow
+      nombre: Workflow Automation
+      frase: Let the repetitive work run itself.
+      texto: We connect the tools you already use so leads, messages, orders and reports move on their own. Less copy and paste, fewer mistakes and more time for your clients.
+      incluye:
+        - Lead capture straight to your CRM
+        - Automatic replies and follow-ups
+        - Integrations between your apps
+        - Scheduled reports
+      imagen: ../../../assets/uploads/service-automation.jpg
+      imagen_alt: Circuit board and processor lit by golden light
+      mensaje_whatsapp: Hi! I'm interested in automating workflows for my business.
+proceso:
+  titulo: How we work together
+  pasos:
+    - titulo: Tell us about your brand
+      texto: Send us a message on Instagram or WhatsApp with what you need and where you want to go.
+    - titulo: We map a plan
+      texto: We look at your brand, audience and goals, and propose the services that make sense for you.
+    - titulo: We create and launch
+      texto: Campaigns, content, websites or automations go live, with you in the loop at every step.
+    - titulo: We measure and improve
+      texto: We track the results and adjust, so your brand keeps growing.
+datos:
+  titulo: Why choose us
+  intro: Boost your brand in the digital world with us. Key facts that show why a strategic partner matters.
+  items:
+    - valor: 80
+      sufijo: "%"
+      texto: visibility increase in 6 months
+    - prefijo: $
+      valor: 2.8
+      texto: return for every $1
+    - valor: 6
+      sufijo: x
+      texto: higher conversion rate
+    - valor: 90
+      sufijo: "%"
+      texto: UX customer satisfaction
+cierre:
+  titulo: Start your digital transformation
+  texto: Now is the time to leap into the future. Send us a message and together we will explore how to take your business to the next level.
+  cta_instagram: Message us on Instagram
+  cta_whatsapp: Chat on WhatsApp

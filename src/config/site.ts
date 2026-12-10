@@ -2,9 +2,9 @@
 // The production domain goes in `site` in astro.config.mjs.
 export const siteConfig = {
   /** schema.org type for the JSON-LD, e.g. 'ExerciseGym', 'Restaurant', 'Dentist'. */
-  schemaType: 'LocalBusiness',
+  schemaType: 'ProfessionalService',
   /** ISO 4217 currency for prices. */
-  currency: 'COP',
+  currency: 'USD',
   /** BCP 47 region used to format numbers and prices together with the page language. */
-  region: 'CO',
+  region: 'US',
 } as const;

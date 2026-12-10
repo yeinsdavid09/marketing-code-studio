@@ -1,8 +1,11 @@
 enlaces:
-  - texto: Inicio
-    destino: "#inicio"
-  - texto: Planes
-    destino: "#planes"
+  - texto: Servicios
+    destino: "#services"
+  - texto: Cómo trabajamos
+    destino: "#process"
+  - texto: Nosotros
+    destino: /about/
   - texto: Contacto
-    destino: "#contacto"
+    destino: "#contact"
 boton: Escríbenos
+boton_destino: instagram

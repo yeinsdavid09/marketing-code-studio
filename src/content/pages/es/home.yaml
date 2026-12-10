@@ -1,28 +1,99 @@
+seo:
+  titulo: Estudio de marketing, redes sociales y software
+  descripcion: Marketing digital, gestión de redes sociales, desarrollo de software y automatización de procesos para marcas que quieren crecer en línea.
 hero:
-  titulo: Lorem ipsum dolor sit amet CONSECTUR
-  subtitulo: Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-  cta: Lorem ipsum dolor
-  fondo: ../../../assets/uploads/hero-placeholder.png
-  fondo_alt: Imagen de ejemplo
-planes:
-  - nombre: Lorem
-    precio: 100000
-    destacado: false
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-  - nombre: Ipsum
-    precio: 250000
-    destacado: true
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-      - Sed do eiusmod tempor
-  - nombre: Dolor
-    precio: 400000
-    destacado: false
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-      - Sed do eiusmod tempor
-      - Incididunt ut labore
+  lema: Unimos creatividad con resultados
+  titulo: Haz que tu marca brille en el mercado digital
+  subtitulo: Marketing digital, redes sociales, software y automatización en un solo lugar. Cuéntanos sobre tu marca y te mostramos por dónde empezar.
+  cta_instagram: Escríbenos por Instagram
+  cta_whatsapp: Habla por WhatsApp
+  imagen: ../../../assets/uploads/hero-studio.jpg
+  imagen_alt: Hombre trabajando con un portátil en un escritorio de madera, en un estudio oscuro con luz cálida
+servicios:
+  titulo: Soluciones para el éxito digital
+  intro: Elige lo que tu marca necesita hoy. Cada proyecto empieza con una conversación sobre tus objetivos.
+  items:
+    - ancla: digital-marketing
+      icono: chart
+      nombre: Marketing Digital
+      frase: Llega a las personas que ya buscan lo que ofreces.
+      texto: Campañas personalizadas, posicionamiento en buscadores y análisis que conectan tu marca con audiencias que esperan por ti. Planeamos, lanzamos y medimos, para que cada dólar tenga un propósito.
+      incluye:
+        - Campañas de anuncios segmentadas
+        - SEO que atrae tráfico orgánico
+        - Análisis e informes claros
+        - Estrategia de marca y contenido
+      imagen: ../../../assets/uploads/service-marketing.jpg
+      imagen_alt: Manos sostienen una tableta con gráficas de barras junto a un monitor con datos
+      mensaje_whatsapp: ¡Hola! Me interesa el servicio de Marketing Digital para mi marca.
+    - ancla: social-media
+      icono: share
+      nombre: Gestión de Redes Sociales
+      frase: Conecta, comunica, convierte.
+      texto: Damos vida a tus redes sociales con estrategias que resuenan, contenido que encanta y una comunidad que crece, todo manejado por personas que entienden tu marca.
+      incluye:
+        - Estrategia y calendario de contenido
+        - Diseño de posts, carruseles y reels
+        - Gestión de comunidad
+        - Informes de crecimiento e interacción
+      imagen: ../../../assets/uploads/service-social.jpg
+      imagen_alt: Manos fotografían productos de café con un teléfono
+      mensaje_whatsapp: ¡Hola! Me interesa la Gestión de Redes Sociales para mi marca.
+    - ancla: software-development
+      icono: computer
+      nombre: Desarrollo de Software
+      frase: Imagina, crea, lanza.
+      texto: Desde landing pages que capturan la atención hasta tiendas en línea que venden, convertimos ideas en productos digitales rápidos y a la medida, con tecnología actual y una visión creativa.
+      incluye:
+        - Landing pages y sitios web
+        - Tiendas en línea
+        - Aplicaciones web a la medida
+        - Sitios rápidos y listos para buscadores
+      imagen: ../../../assets/uploads/service-software.jpg
+      imagen_alt: Portátil con código en pantalla sobre un escritorio oscuro
+      mensaje_whatsapp: ¡Hola! Me interesa el Desarrollo de Software para mi proyecto.
+    - ancla: workflow-automation
+      icono: workflow
+      nombre: Automatización de Procesos
+      frase: Que el trabajo repetitivo se haga solo.
+      texto: Conectamos las herramientas que ya usas para que los clientes potenciales, mensajes, pedidos e informes avancen por sí solos. Menos copiar y pegar, menos errores y más tiempo para tus clientes.
+      incluye:
+        - Clientes potenciales directo a tu CRM
+        - Respuestas y seguimientos automáticos
+        - Integraciones entre tus aplicaciones
+        - Informes programados
+      imagen: ../../../assets/uploads/service-automation.jpg
+      imagen_alt: Placa de circuitos y procesador iluminados con luz dorada
+      mensaje_whatsapp: ¡Hola! Me interesa automatizar procesos en mi negocio.
+proceso:
+  titulo: Cómo trabajamos juntos
+  pasos:
+    - titulo: Cuéntanos sobre tu marca
+      texto: Escríbenos por Instagram o WhatsApp con lo que necesitas y a dónde quieres llegar.
+    - titulo: Trazamos un plan
+      texto: Revisamos tu marca, tu audiencia y tus objetivos, y te proponemos los servicios que tienen sentido para ti.
+    - titulo: Creamos y lanzamos
+      texto: Campañas, contenido, sitios web o automatizaciones salen al aire, contigo al tanto en cada paso.
+    - titulo: Medimos y mejoramos
+      texto: Seguimos los resultados y ajustamos, para que tu marca siga creciendo.
+datos:
+  titulo: ¿Por qué elegirnos?
+  intro: Impulsa tu marca en el mundo digital con nosotros. Datos clave que muestran la importancia de una alianza estratégica.
+  items:
+    - valor: 80
+      sufijo: "%"
+      texto: más visibilidad en 6 meses
+    - prefijo: $
+      valor: 2.8
+      texto: de retorno por cada $1
+    - valor: 6
+      sufijo: x
+      texto: más tasa de conversión
+    - valor: 90
+      sufijo: "%"
+      texto: de satisfacción con la experiencia
+cierre:
+  titulo: Inicia tu transformación digital
+  texto: Este es el momento de dar un salto hacia el futuro. Escríbenos y juntos exploraremos cómo llevar tu negocio al siguiente nivel.
+  cta_instagram: Escríbenos por Instagram
+  cta_whatsapp: Habla por WhatsApp

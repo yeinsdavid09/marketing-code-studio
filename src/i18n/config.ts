@@ -1,7 +1,7 @@
 // Single source of site languages for Astro. Keep in sync with `i18n.locales`
 // in public/admin/config.yml. The first locale is the default and has no URL prefix.
-export const locales = ['es', 'en'] as const;
-export const defaultLocale: Locale = 'es';
+export const locales = ['en', 'es'] as const;
+export const defaultLocale: Locale = 'en';
 
 export type Locale = (typeof locales)[number];
 
@@ -36,7 +36,15 @@ export function homePath(locale: Locale): string {
   return localizePath('/', locale);
 }
 
-/** Resolves a CMS link: section anchors point to the locale's home page. */
+/**
+ * Resolves a CMS link: section anchors point to the locale's home page, site paths get
+ * the locale prefix (the CMS stores one path for every language), full URLs stay as they are.
+ */
 export function resolveLink(destino: string, locale: Locale): string {
-  return destino.startsWith('#') ? `${homePath(locale)}${destino}` : destino;
+  if (destino.startsWith('#')) return `${homePath(locale)}${destino}`;
+  if (destino.startsWith('/')) {
+    const [path, hash] = destino.split('#');
+    return localizePath(path, locale) + (hash ? `#${hash}` : '');
+  }
+  return destino;
 }

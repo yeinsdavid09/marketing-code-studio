@@ -3,8 +3,8 @@
 
 backend:
   name: github
-  # Demo values for this template's own site. Replace both per client (docs/DESPLIEGUE.md).
-  repo: yeinsdavid09/simple-headless-cms
+  # This client's repository. Auth: see docs/DESPLIEGUE.md.
+  repo: yeinsdavid09/marketing-code-studio
   branch: main
   # Sign-in through Sveltia CMS Additions: editors use a username and password,
   # no GitHub account needed (D-007). One Additions Worker serves every client site.
@@ -22,8 +22,8 @@ output:
 # Every field sets `i18n` explicitly: `true` = translated per language,
 # `duplicate` = same value in every language, edited only in the default one.
 i18n:
-  locales: [es, en]
-  default_locale: es
+  locales: [en, es]
+  default_locale: en
 
 collections:
   - name: settings
@@ -104,7 +104,15 @@ collections:
                 i18n: duplicate
                 hint: "Una sección de la página (#planes) o un enlace completo (https://...)."
                 pattern: ['^(#|/|https?://)', "Empieza con #, / o https://"]
-          - { name: boton, label: Texto del botón de WhatsApp en el menú, widget: string, i18n: true, required: false, maxlength: 30, hint: "Déjalo vacío para no mostrar el botón." }
+          - { name: boton, label: Texto del botón del menú, widget: string, i18n: true, required: false, maxlength: 30, hint: "Déjalo vacío para no mostrar el botón." }
+          - name: boton_destino
+            label: El botón del menú abre
+            widget: select
+            i18n: duplicate
+            default: whatsapp
+            options:
+              - { label: WhatsApp, value: whatsapp }
+              - { label: Mensaje directo de Instagram, value: instagram }
 
   - name: pages
     label: Páginas
@@ -116,7 +124,8 @@ collections:
         file: src/content/pages/{{locale}}/home.yaml
         i18n: true
         fields:
-          - name: seo
+          - &seo
+            name: seo
             label: Google y redes
             widget: object
             i18n: true
@@ -131,17 +140,135 @@ collections:
             widget: object
             i18n: true
             fields:
-              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 60, hint: "Máximo 60 caracteres" }
-              - { name: subtitulo, label: Subtítulo, widget: text, i18n: true, required: false }
-              - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30, hint: "Máximo 30 caracteres" }
-              - { name: fondo, label: Imagen de fondo, widget: image, i18n: duplicate, hint: "Horizontal, mínimo 1600 px de ancho y máximo 5 MB" }
-              - { name: fondo_alt, label: Descripción de la imagen, widget: string, i18n: true, hint: "Describe la foto para personas que no pueden verla." }
-          - name: planes
-            label: Planes
-            widget: list
+              - { name: lema, label: Lema, widget: string, i18n: true, maxlength: 60, hint: "Frase corta sobre el nombre. Ejemplo: Unimos creatividad con resultados" }
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: subtitulo, label: Subtítulo, widget: text, i18n: true, maxlength: 220 }
+              - { name: cta_instagram, label: Texto del botón de Instagram, widget: string, i18n: true, maxlength: 30 }
+              - { name: cta_whatsapp, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30 }
+              - { name: imagen, label: Imagen, widget: image, i18n: duplicate, hint: "Vertical, mínimo 1200 px de ancho y máximo 5 MB" }
+              - { name: imagen_alt, label: Descripción de la imagen, widget: string, i18n: true, hint: "Describe la foto para personas que no pueden verla." }
+          - name: servicios
+            label: Servicios
+            widget: object
             i18n: true
             fields:
-              - { name: nombre, label: Nombre, widget: string, i18n: true }
-              - { name: precio, label: Precio, widget: number, i18n: duplicate, value_type: int, min: 0, hint: "Solo números, sin puntos ni signo $" }
-              - { name: destacado, label: ¿Destacado?, widget: boolean, i18n: duplicate, default: false }
-              - { name: beneficios, label: Beneficios, widget: list, i18n: true }
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: intro, label: Introducción, widget: text, i18n: true }
+              - name: items
+                label: Servicios
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: ancla, label: Ancla, widget: string, i18n: duplicate, pattern: ['^[a-z0-9-]+$', "Solo minúsculas, números y guiones. Ejemplo: digital-marketing"], hint: "Identificador para enlazar al servicio: /#digital-marketing" }
+                  - name: icono
+                    label: Ícono
+                    widget: select
+                    i18n: duplicate
+                    options:
+                      - { label: Gráfica, value: chart }
+                      - { label: Compartir, value: share }
+                      - { label: Computador, value: computer }
+                      - { label: Flujo, value: workflow }
+                  - { name: nombre, label: Nombre, widget: string, i18n: true, maxlength: 40 }
+                  - { name: frase, label: Frase, widget: string, i18n: true, maxlength: 90 }
+                  - { name: texto, label: Descripción, widget: text, i18n: true }
+                  - { name: incluye, label: Qué incluye, widget: list, i18n: true, min: 1, max: 6 }
+                  - { name: imagen, label: Imagen, widget: image, i18n: duplicate, hint: "Horizontal, mínimo 1600 px de ancho" }
+                  - { name: imagen_alt, label: Descripción de la imagen, widget: string, i18n: true }
+                  - { name: mensaje_whatsapp, label: Mensaje inicial de WhatsApp, widget: string, i18n: true, hint: "Texto que aparece escrito al abrir el chat desde este servicio." }
+          - name: proceso
+            label: Cómo trabajamos
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - name: pasos
+                label: Pasos
+                widget: list
+                i18n: true
+                min: 2
+                max: 6
+                fields:
+                  - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 50 }
+                  - { name: texto, label: Texto, widget: text, i18n: true }
+          - name: datos
+            label: Por qué elegirnos
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: intro, label: Introducción, widget: text, i18n: true }
+              - name: items
+                label: Datos
+                widget: list
+                i18n: true
+                min: 1
+                max: 4
+                fields:
+                  - { name: prefijo, label: Antes del número, widget: string, i18n: duplicate, required: false, maxlength: 3, hint: "Ejemplo: $" }
+                  - { name: valor, label: Número, widget: number, i18n: duplicate, value_type: float, min: 0 }
+                  - { name: sufijo, label: Después del número, widget: string, i18n: duplicate, required: false, maxlength: 3, hint: "Ejemplo: % o x" }
+                  - { name: texto, label: Texto, widget: string, i18n: true, maxlength: 60 }
+          - name: cierre
+            label: Cierre
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 90 }
+              - { name: texto, label: Texto, widget: text, i18n: true }
+              - { name: cta_instagram, label: Texto del botón de Instagram, widget: string, i18n: true, maxlength: 30 }
+              - { name: cta_whatsapp, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30 }
+
+      - name: about
+        label: Nosotros
+        file: src/content/pages/{{locale}}/about.yaml
+        i18n: true
+        fields:
+          - *seo
+          - name: cabecera
+            label: Cabecera
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: parrafos, label: Párrafos, widget: list, i18n: true, min: 1, field: { name: parrafo, label: Párrafo, widget: text, i18n: true } }
+              - { name: imagen, label: Imagen, widget: image, i18n: duplicate, hint: "Horizontal, mínimo 1600 px de ancho" }
+              - { name: imagen_alt, label: Descripción de la imagen, widget: string, i18n: true }
+          - name: pilares
+            label: Lo que nos mueve
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - name: items
+                label: Pilares
+                widget: list
+                i18n: true
+                min: 1
+                max: 6
+                fields:
+                  - name: icono
+                    label: Ícono
+                    widget: select
+                    i18n: duplicate
+                    options:
+                      - { label: Matraz, value: flask }
+                      - { label: Liderazgo, value: leadership }
+                      - { label: Diana, value: target }
+                  - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 40 }
+                  - { name: texto, label: Texto, widget: text, i18n: true }
+
+  - name: legal
+    label: Textos legales
+    # One folder per language: src/content/legal/<locale>/<slug>.md
+    i18n: { structure: multiple_folders }
+    folder: src/content/legal
+    extension: md
+    format: frontmatter
+    create: false
+    fields:
+      - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 60 }
+      - { name: descripcion, label: Descripción en Google, widget: text, i18n: true, maxlength: 160 }
+      - { name: actualizado, label: Última actualización, widget: datetime, i18n: duplicate, time_format: false, format: "YYYY-MM-DD" }
+      - { name: body, label: Texto, widget: markdown, i18n: true }

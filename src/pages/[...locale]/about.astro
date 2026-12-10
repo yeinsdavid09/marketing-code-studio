@@ -1,0 +1,35 @@
+---
+// About page: the original "Beyond Marketing" story and pillars, ending in the same
+// closing call to action as the home page.
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Cabecera from '@/components/sections/about/Cabecera.astro';
+import Pilares from '@/components/sections/about/Pilares.astro';
+import Cierre from '@/components/sections/Cierre.astro';
+import { locales, localeSegment, type Locale } from '@/i18n/config';
+import { contactFrom } from '@/lib/contact';
+
+export const getStaticPaths = (() =>
+  locales.map((locale) => ({
+    params: { locale: localeSegment(locale) },
+    props: { locale },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+
+const settings = await getEntry('settings', `${locale}/general`);
+const home = await getEntry('pages', `${locale}/home`);
+const about = await getEntry('about', `${locale}/about`);
+if (!settings || !home || !about) {
+  throw new Error(`Missing content for locale "${locale}": settings general, pages home or pages about`);
+}
+
+const { seo, cabecera, pilares } = about.data;
+---
+
+<Base locale={locale} title={seo?.titulo ?? cabecera.titulo} description={seo?.descripcion} image={seo?.imagen}>
+  <Cabecera cabecera={cabecera} />
+  <Pilares pilares={pilares} />
+  <Cierre locale={locale} cierre={home.data.cierre} contacto={contactFrom(settings.data)} />
+</Base>

@@ -7,6 +7,7 @@ import type { ImageMetadata } from 'astro';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import SocialIcon from './SocialIcon.astro';
 import { homePath, type Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -21,10 +22,12 @@ interface Props {
   logo?: ImageMetadata;
   links: NavLink[];
   ctaText?: string;
-  whatsappUrl: string;
+  /** Where the menu button leads, and which icon it shows. */
+  ctaUrl: string;
+  ctaChannel: 'whatsapp' | 'instagram';
 }
 
-const { locale, nombre, logo, links, ctaText, whatsappUrl } = Astro.props;
+const { locale, nombre, logo, links, ctaText, ctaUrl, ctaChannel } = Astro.props;
 const ui = useTranslations(locale);
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
@@ -32,7 +35,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 <header class="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
     <a href={homePath(locale)} class="flex min-h-11 items-center font-heading text-lg font-semibold">
-      {logo ? <Image src={logo} alt={nombre} height={32} class="h-8 w-auto" loading="eager" /> : nombre}
+      {logo ? <Image src={logo} alt={nombre} height={40} class="h-10 w-auto" loading="eager" /> : nombre}
     </a>
 
     <nav aria-label={ui.mainNav} class="hidden md:block">
@@ -57,8 +60,8 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       <LanguageSwitcher locale={locale} />
       {
         ctaText && (
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: 'lg' })}>
-            <MessageCircle aria-hidden="true" />
+          <a href={ctaUrl} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: 'lg', className: 'h-10 rounded-full px-4' })}>
+            {ctaChannel === 'instagram' ? <SocialIcon red="instagram" class="size-4" /> : <MessageCircle aria-hidden="true" />}
             {ctaText}
             <span class="sr-only">{ui.opensInNewTab}</span>
           </a>
@@ -117,12 +120,12 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       {
         ctaText && (
           <a
-            href={whatsappUrl}
+            href={ctaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class={buttonVariants({ size: 'lg', className: 'h-12 w-full text-base' })}
+            class={buttonVariants({ size: 'lg', className: 'h-12 w-full rounded-full text-base' })}
           >
-            <MessageCircle aria-hidden="true" />
+            {ctaChannel === 'instagram' ? <SocialIcon red="instagram" class="size-5" /> : <MessageCircle aria-hidden="true" />}
             {ctaText}
             <span class="sr-only">{ui.opensInNewTab}</span>
           </a>

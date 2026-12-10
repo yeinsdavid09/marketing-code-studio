@@ -1,17 +1,11 @@
-nombre: Marca Ejemplo
-descripcion: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
-whatsapp: "+573001234567"
-whatsapp_mensaje: Hola, quiero más información
-email: hola@ejemplo.com
-direccion: "Calle 00 # 00-00, Ciudad"
-horarios:
-  - dias: Lunes a viernes
-    horas: 8:00 a. m. – 6:00 p. m.
-  - dias: Sábados
-    horas: 9:00 a. m. – 1:00 p. m.
+nombre: Marketing Code Studio
+descripcion: Estudio de marketing digital, gestión de redes sociales, desarrollo de software y automatización de procesos en Fort Lauderdale, FL.
+logo: ../../../assets/brand/logo.svg
+whatsapp: "+17868657323"
+whatsapp_mensaje: ¡Hola! Quiero saber más sobre Marketing Code Studio.
+email: marketingcodestudio@gmail.com
+direccion: Fort Lauderdale, FL
 redes:
   - red: instagram
-    url: https://instagram.com/
-  - red: facebook
-    url: https://facebook.com/
-seo_imagen: ../../../assets/uploads/hero-placeholder.png
+    url: https://www.instagram.com/marketingcodestudio/
+seo_imagen: ../../../assets/uploads/about-team.jpg

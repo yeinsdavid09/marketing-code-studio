@@ -11,7 +11,8 @@ import { locales, defaultLocale } from './src/i18n/config.ts';
 export default defineConfig({
   // Set per client to the production domain, e.g. 'https://marcaejemplo.com'.
   // Required for canonical URLs, hreflang links, og:image and the sitemap.
-  // site: 'https://example.com',
+  // No custom domain yet: the Netlify subdomain the original site already used (S1, L5).
+  site: 'https://marketing-code-studio.netlify.app',
   output: 'static',
   integrations: [
     react(),

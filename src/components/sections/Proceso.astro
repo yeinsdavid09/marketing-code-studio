@@ -1,0 +1,61 @@
+---
+// How we work: a real sequence, so the steps are numbered and joined by a gold line,
+// like stars in the constellation. Horizontal on desktop, vertical on mobile.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  proceso: CollectionEntry<'pages'>['data']['proceso'];
+}
+
+const { proceso } = Astro.props;
+---
+
+<section id="process" class="relative scroll-mt-16 border-y border-border bg-background/70 py-24 backdrop-blur-[2px] sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="max-w-2xl font-display text-4xl text-foreground sm:text-5xl">{proceso.titulo}</h2>
+
+    <ol class="steps relative mt-16 grid gap-10 lg:grid-cols-4 lg:gap-8">
+      {
+        proceso.pasos.map((paso, index) => (
+          <li class="step relative pl-14 lg:pl-0 lg:pt-16">
+            <span
+              class="absolute top-0 left-0 flex size-9 rotate-45 items-center justify-center border border-primary bg-background"
+              aria-hidden="true"
+            >
+              <span class="-rotate-45 text-sm font-semibold text-primary tabular-nums">{index + 1}</span>
+            </span>
+            <h3 class="text-xl font-semibold text-foreground" style="font-stretch: 112%;">
+              {paso.titulo}
+            </h3>
+            <p class="mt-3 leading-relaxed text-muted-foreground">{paso.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* The gold line joining the steps: down the left on mobile, across the top on desktop. */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 1.125rem;
+    bottom: 1.125rem;
+    left: 1.0625rem;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--primary), var(--bronze) 70%, transparent);
+  }
+
+  @media (min-width: 64rem) {
+    .steps::before {
+      top: 1.0625rem;
+      bottom: auto;
+      left: 1.125rem;
+      right: 0;
+      width: auto;
+      height: 1px;
+      background: linear-gradient(to right, var(--primary), var(--bronze) 75%, transparent);
+    }
+  }
+</style>

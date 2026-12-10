@@ -1,0 +1,178 @@
+---
+// The brand's background: gold square stars joined by thin lines, as in the original site
+// (tsParticles, about 60 KB of JS). Rewritten as a small canvas script that pauses when
+// the tab is hidden, links the stars to the pointer, and fades as the visitor scrolls.
+// With prefers-reduced-motion it draws one still frame.
+---
+
+<canvas class="constellation" aria-hidden="true" data-constellation></canvas>
+
+<style>
+  .constellation {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-constellation]');
+  const context = canvas?.getContext('2d');
+
+  if (canvas && context) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const gold = '193, 150, 48';
+    const linkDistance = 120;
+    const pointerDistance = 180;
+
+    interface Star {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      phase: number;
+      speed: number;
+    }
+
+    let stars: Star[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let last = 0;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      // Mobile browsers resize the height when the address bar hides: keep the stars then.
+      const regenerate = window.innerWidth !== width || stars.length === 0;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas!.width = Math.round(width * ratio);
+      canvas!.height = Math.round(height * ratio);
+      context!.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      if (!regenerate) return;
+      // Same density as the original: 100 stars on a 1920 × 1080 screen.
+      const count = Math.round(Math.min(140, Math.max(36, (width * height * 100) / (1920 * 1080))));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        size: 1 + Math.random() * 2,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.6 + Math.random() * 1.2,
+      }));
+    }
+
+    function draw(time: number) {
+      const delta = last ? Math.min((time - last) / 16.7, 3) : 1;
+      last = time;
+      context!.clearRect(0, 0, width, height);
+
+      for (const star of stars) {
+        star.x += star.vx * delta;
+        star.y += star.vy * delta;
+        if (star.x < -10) star.x = width + 10;
+        if (star.x > width + 10) star.x = -10;
+        if (star.y < -10) star.y = height + 10;
+        if (star.y > height + 10) star.y = -10;
+      }
+
+      context!.lineWidth = 0.6;
+      for (let i = 0; i < stars.length; i++) {
+        const a = stars[i];
+        for (let j = i + 1; j < stars.length; j++) {
+          const b = stars[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < linkDistance) {
+            context!.strokeStyle = `rgba(${gold}, ${(1 - distance / linkDistance) * 0.35})`;
+            context!.beginPath();
+            context!.moveTo(a.x, a.y);
+            context!.lineTo(b.x, b.y);
+            context!.stroke();
+          }
+        }
+
+        if (pointer.active) {
+          const distance = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+          if (distance < pointerDistance) {
+            context!.strokeStyle = `rgba(${gold}, ${(1 - distance / pointerDistance) * 0.7})`;
+            context!.beginPath();
+            context!.moveTo(a.x, a.y);
+            context!.lineTo(pointer.x, pointer.y);
+            context!.stroke();
+          }
+        }
+      }
+
+      for (const star of stars) {
+        const twinkle = 0.55 + Math.sin(time / 1000 * star.speed + star.phase) * 0.25;
+        context!.fillStyle = `rgba(${gold}, ${twinkle})`;
+        context!.fillRect(star.x - star.size / 2, star.y - star.size / 2, star.size, star.size);
+      }
+    }
+
+    function loop(time: number) {
+      draw(time);
+      frame = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (reduceMotion.matches) {
+        draw(0);
+      } else {
+        frame = requestAnimationFrame(loop);
+      }
+    }
+
+    // Full strength over the hero, quieter behind the reading sections.
+    function fade() {
+      const progress = Math.min(window.scrollY / window.innerHeight, 1);
+      canvas!.style.opacity = String(1 - progress * 0.55);
+    }
+
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resize();
+        start();
+      }, 200);
+    });
+
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return;
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(frame);
+      else start();
+    });
+
+    reduceMotion.addEventListener('change', start);
+    window.addEventListener('scroll', fade, { passive: true });
+
+    resize();
+    fade();
+    start();
+  }
+</script>

@@ -2,6 +2,8 @@
 import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import SocialIcon from './SocialIcon.astro';
+import { localizePath } from '@/i18n/config';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -25,7 +27,7 @@ const networkNames: Record<string, string> = {
 };
 ---
 
-<footer id="contacto" class="scroll-mt-16 border-t border-border bg-muted/40">
+<footer id="contacto" class="scroll-mt-16 border-t border-border bg-card">
   <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
     <div>
       <p class="font-heading text-lg font-semibold">{settings.nombre}</p>
@@ -69,12 +71,13 @@ const networkNames: Record<string, string> = {
           <h2 class="text-sm font-semibold">{ui.hours}</h2>
           <dl class="mt-3 space-y-3 text-sm">
             {settings.horarios.map((horario) => (
-              <div class="flex items-start gap-2">
-                <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                <div>
-                  <dt class="font-medium">{horario.dias}</dt>
-                  <dd class="text-muted-foreground">{horario.horas}</dd>
-                </div>
+              <div>
+                {/* A <dl> group may only hold <dt>/<dd>, so the icon lives inside the term. */}
+                <dt class="flex items-start gap-2 font-medium">
+                  <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                  {horario.dias}
+                </dt>
+                <dd class="pl-6 text-muted-foreground">{horario.horas}</dd>
               </div>
             ))}
           </dl>
@@ -89,7 +92,8 @@ const networkNames: Record<string, string> = {
           <ul class="mt-3 space-y-1 text-sm text-muted-foreground">
             {settings.redes.map((red) => (
               <li>
-                <a href={red.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center hover:text-foreground">
+                <a href={red.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 hover:text-foreground">
+                  <SocialIcon red={red.red} class="size-4 shrink-0" />
                   {networkNames[red.red]}
                   <span class="sr-only">{ui.opensInNewTab}</span>
                 </a>
@@ -104,6 +108,7 @@ const networkNames: Record<string, string> = {
   <div class="border-t border-border">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-muted-foreground sm:flex-row">
       <p>© {year} {settings.nombre}. {ui.rights}</p>
+      <a href={localizePath('/privacy-policy/', locale)} class="inline-flex min-h-11 items-center hover:text-foreground">{ui.privacyPolicy}</a>
       <LanguageSwitcher locale={locale} />
     </div>
   </div>
