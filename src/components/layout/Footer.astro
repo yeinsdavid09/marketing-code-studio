@@ -1,0 +1,110 @@
+---
+import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
+import type { CollectionEntry } from 'astro:content';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  settings: CollectionEntry<'settings'>['data'];
+  whatsappUrl: string;
+}
+
+const { locale, settings, whatsappUrl } = Astro.props;
+const ui = useTranslations(locale);
+const year = new Date().getFullYear();
+
+const networkNames: Record<string, string> = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  tiktok: 'TikTok',
+  youtube: 'YouTube',
+  x: 'X',
+  linkedin: 'LinkedIn',
+};
+---
+
+<footer id="contacto" class="scroll-mt-16 border-t border-border bg-muted/40">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-heading text-lg font-semibold">{settings.nombre}</p>
+      <p class="mt-3 text-sm text-muted-foreground">{settings.descripcion}</p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold">{ui.contact}</h2>
+      <ul class="mt-3 space-y-2 text-sm text-muted-foreground">
+        <li>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 hover:text-foreground">
+            <MessageCircle aria-hidden="true" className="size-4" />
+            {settings.whatsapp}
+            <span class="sr-only">{ui.opensInNewTab}</span>
+          </a>
+        </li>
+        {
+          settings.email && (
+            <li>
+              <a href={`mailto:${settings.email}`} class="inline-flex min-h-11 items-center gap-2 hover:text-foreground">
+                <Mail aria-hidden="true" className="size-4" />
+                {settings.email}
+              </a>
+            </li>
+          )
+        }
+        {
+          settings.direccion && (
+            <li class="flex items-start gap-2 py-3">
+              <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              <span>{settings.direccion}</span>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+
+    {
+      settings.horarios && settings.horarios.length > 0 && (
+        <div>
+          <h2 class="text-sm font-semibold">{ui.hours}</h2>
+          <dl class="mt-3 space-y-3 text-sm">
+            {settings.horarios.map((horario) => (
+              <div class="flex items-start gap-2">
+                <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <div>
+                  <dt class="font-medium">{horario.dias}</dt>
+                  <dd class="text-muted-foreground">{horario.horas}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )
+    }
+
+    {
+      settings.redes && settings.redes.length > 0 && (
+        <div>
+          <h2 class="text-sm font-semibold">{ui.followUs}</h2>
+          <ul class="mt-3 space-y-1 text-sm text-muted-foreground">
+            {settings.redes.map((red) => (
+              <li>
+                <a href={red.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center hover:text-foreground">
+                  {networkNames[red.red]}
+                  <span class="sr-only">{ui.opensInNewTab}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="border-t border-border">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-muted-foreground sm:flex-row">
+      <p>© {year} {settings.nombre}. {ui.rights}</p>
+      <LanguageSwitcher locale={locale} />
+    </div>
+  </div>
+</footer>

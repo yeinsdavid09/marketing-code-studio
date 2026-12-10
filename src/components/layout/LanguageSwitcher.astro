@@ -1,0 +1,35 @@
+---
+import { cn } from 'cn';
+import { locales, localeNames, localizePath, type Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+{
+  locales.length > 1 && (
+    <nav aria-label={ui.language} class={cn('flex items-center gap-1 text-sm', className)}>
+      {locales.map((target) => (
+        <a
+          href={localizePath(Astro.url.pathname, target)}
+          hreflang={target}
+          lang={target}
+          aria-current={target === locale ? 'true' : undefined}
+          class={cn(
+            'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 font-medium uppercase transition-colors',
+            target === locale ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+          )}
+        >
+          <span aria-hidden="true">{target}</span>
+          <span class="sr-only">{localeNames[target]}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}

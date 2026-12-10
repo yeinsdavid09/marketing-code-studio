@@ -1,0 +1,113 @@
+---
+// Shared shell for every page: SEO, Open Graph, JSON-LD, skip link, header, footer
+// and the floating WhatsApp button. Pages pass their locale and optional SEO overrides.
+import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import WhatsAppFloat from '@/components/layout/WhatsAppFloat.astro';
+import { siteConfig } from '@/config/site';
+import { locales, localizePath, resolveLink, type Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { whatsappLink } from '@/lib/whatsapp';
+
+interface Props {
+  locale: Locale;
+  /** Page title; the business name is appended. Omit on the home page. */
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  noindex?: boolean;
+}
+
+const { locale, title, description, image, noindex = false } = Astro.props;
+
+const settingsEntry = await getEntry('settings', `${locale}/general`);
+const navigationEntry = await getEntry('navigation', `${locale}/navegacion`);
+if (!settingsEntry || !navigationEntry) {
+  throw new Error(`Missing settings for locale "${locale}": src/content/settings/${locale}/general.yaml or navegacion.yaml`);
+}
+
+const settings = settingsEntry.data;
+const navigation = navigationEntry.data;
+const ui = useTranslations(locale);
+
+const pageTitle = title ? `${title} | ${settings.nombre}` : settings.nombre;
+const pageDescription = description ?? settings.descripcion;
+const whatsappUrl = whatsappLink(settings.whatsapp, settings.whatsapp_mensaje);
+const links = navigation.enlaces.map((link) => ({ texto: link.texto, href: resolveLink(link.destino, locale) }));
+
+// Absolute URLs (canonical, hreflang, og:image) need `site` in astro.config.mjs.
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const shareImageSource = image ?? settings.seo_imagen;
+const shareImage =
+  site && shareImageSource
+    ? new URL((await getImage({ src: shareImageSource, width: 1200, format: 'jpg' })).src, site).href
+    : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': siteConfig.schemaType,
+  name: settings.nombre,
+  description: settings.descripcion,
+  url: site?.href,
+  image: shareImage,
+  telephone: settings.whatsapp,
+  email: settings.email,
+  address: settings.direccion,
+  sameAs: settings.redes?.map((red) => red.url),
+};
+// Escape "<" so content can never close the script tag.
+const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      site &&
+        locales.map((alt) => (
+          <link rel="alternate" hreflang={alt} href={new URL(localizePath(Astro.url.pathname, alt), site).href} />
+        ))
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={settings.nombre} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:locale" content={`${locale}_${siteConfig.region}`} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+    <script type="application/ld+json" is:inline set:html={jsonLdHtml} />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:ring-3 focus:ring-ring"
+    >
+      {ui.skipToContent}
+    </a>
+    <Header
+      locale={locale}
+      nombre={settings.nombre}
+      logo={settings.logo}
+      links={links}
+      ctaText={navigation.boton}
+      whatsappUrl={whatsappUrl}
+    />
+    <main id="contenido" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} settings={settings} whatsappUrl={whatsappUrl} />
+    <WhatsAppFloat locale={locale} whatsappUrl={whatsappUrl} />
+  </body>
+</html>

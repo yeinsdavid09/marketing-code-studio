@@ -1,0 +1,35 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+
+import { locales, defaultLocale } from './src/i18n/config.ts';
+
+// https://astro.build/config
+export default defineConfig({
+  // Set per client to the production domain, e.g. 'https://marcaejemplo.com'.
+  // Required for canonical URLs, hreflang links, og:image and the sitemap.
+  // site: 'https://example.com',
+  output: 'static',
+  integrations: [
+    react(),
+    sitemap({
+      i18n: {
+        defaultLocale,
+        locales: Object.fromEntries(locales.map((locale) => [locale, locale])),
+      },
+    }),
+  ],
+
+  i18n: {
+    locales: [...locales],
+    defaultLocale,
+    routing: { prefixDefaultLocale: false },
+  },
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

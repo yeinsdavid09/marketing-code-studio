@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { MessageCircle } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+
+interface Props {
+  titulo: string;
+  subtitulo?: string;
+  cta: string;
+  whatsappUrl: string;
+  fondo: ImageMetadata;
+  fondoAlt: string;
+}
+
+const { titulo, subtitulo, cta, whatsappUrl, fondo, fondoAlt } = Astro.props;
+---
+
+<section id="inicio" class="relative isolate flex min-h-[85svh] items-end overflow-hidden text-white">
+  <Image
+    src={fondo}
+    alt={fondoAlt}
+    widths={[640, 1024, 1600]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-10 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/20"></div>
+  <div class="mx-auto w-full max-w-6xl px-6 pt-24 pb-16" data-hero-content>
+    <h1 class="font-heading text-4xl font-bold tracking-tight text-balance sm:text-6xl">{titulo}</h1>
+    {subtitulo && <p class="mt-4 max-w-xl text-lg text-white/80">{subtitulo}</p>}
+    {/*
+      shadcn's `asChild` cannot merge into Astro children (React receives pre-rendered HTML),
+      so links use `buttonVariants` directly. Static HTML, no React JS ships.
+    */}
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={buttonVariants({ variant: 'secondary', size: 'lg', className: 'mt-8 h-12 px-5 text-base' })}
+    >
+      <MessageCircle aria-hidden="true" />
+      {cta}
+    </a>
+  </div>
+</section>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { stagger } from 'motion';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('[data-hero-content] > *');
+
+  if (!reduceMotion && items.length > 0) {
+    animate(items, { opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 0.6, delay: stagger(0.1), ease: 'easeOut' });
+  }
+</script>

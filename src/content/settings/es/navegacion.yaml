@@ -1,0 +1,8 @@
+enlaces:
+  - texto: Inicio
+    destino: "#inicio"
+  - texto: Planes
+    destino: "#planes"
+  - texto: Contacto
+    destino: "#contacto"
+boton: Escríbenos

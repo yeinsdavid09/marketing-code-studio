@@ -1,0 +1,17 @@
+nombre: Marca Ejemplo
+descripcion: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+whatsapp: "+573001234567"
+whatsapp_mensaje: Hola, quiero más información
+email: hola@ejemplo.com
+direccion: "Calle 00 # 00-00, Ciudad"
+horarios:
+  - dias: Lunes a viernes
+    horas: 8:00 a. m. – 6:00 p. m.
+  - dias: Sábados
+    horas: 9:00 a. m. – 1:00 p. m.
+redes:
+  - red: instagram
+    url: https://instagram.com/
+  - red: facebook
+    url: https://facebook.com/
+seo_imagen: ../../../assets/uploads/hero-placeholder.png

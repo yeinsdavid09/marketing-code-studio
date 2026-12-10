@@ -1,0 +1,8 @@
+enlaces:
+  - texto: Home
+    destino: "#inicio"
+  - texto: Plans
+    destino: "#planes"
+  - texto: Contact
+    destino: "#contacto"
+boton: Message us

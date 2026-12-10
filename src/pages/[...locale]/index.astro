@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Planes from '@/components/sections/Planes.astro';
+import { locales, localeSegment, type Locale } from '@/i18n/config';
+import { whatsappLink } from '@/lib/whatsapp';
+
+export const getStaticPaths = (() =>
+  locales.map((locale) => ({
+    params: { locale: localeSegment(locale) },
+    props: { locale },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+
+const settings = await getEntry('settings', `${locale}/general`);
+const home = await getEntry('pages', `${locale}/home`);
+if (!settings || !home) {
+  throw new Error(`Missing content for locale "${locale}": settings/${locale}/general.yaml or pages/${locale}/home.yaml`);
+}
+
+const { seo, hero, planes } = home.data;
+const whatsappUrl = whatsappLink(settings.data.whatsapp, settings.data.whatsapp_mensaje);
+---
+
+<Base locale={locale} title={seo?.titulo} description={seo?.descripcion ?? hero.subtitulo} image={seo?.imagen}>
+  <Hero
+    titulo={hero.titulo}
+    subtitulo={hero.subtitulo}
+    cta={hero.cta}
+    whatsappUrl={whatsappUrl}
+    fondo={hero.fondo}
+    fondoAlt={hero.fondo_alt}
+  />
+  <Planes locale={locale} planes={planes} ctaText={hero.cta} whatsappUrl={whatsappUrl} />
+</Base>

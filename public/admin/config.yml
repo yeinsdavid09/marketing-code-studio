@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.6.8/schema/sveltia-cms.json
+# Must mirror src/content.config.ts. Change both in the same commit.
+
+backend:
+  name: github
+  # Demo values for this template's own site. Replace both per client (docs/DESPLIEGUE.md).
+  repo: yeinsdavid09/simple-headless-cms
+  branch: main
+  # Sign-in through Sveltia CMS Additions: editors use a username and password,
+  # no GitHub account needed (D-007). One Additions Worker serves every client site.
+  auth_type: additions
+  # Per client: the tenant URL that Additions returns, https://<worker>/t/<client-id>.
+  # The first site on a Worker can use the bare Worker URL. See docs/DESPLIEGUE.md.
+  base_url: https://sveltia-cms-additions.yeinsdavid09.workers.dev
+
+# Uploads land in src/ so astro:assets can optimize them.
+media_folder: src/assets/uploads
+output:
+  omit_empty_optional_fields: true
+
+# Keep in sync with `locales` in src/i18n/config.ts. First locale is the default.
+# Every field sets `i18n` explicitly: `true` = translated per language,
+# `duplicate` = same value in every language, edited only in the default one.
+i18n:
+  locales: [es, en]
+  default_locale: es
+
+collections:
+  - name: settings
+    label: Información general
+    i18n: true
+    # Relative to each content file, so the stored path resolves in Astro.
+    media_folder: ../../../assets/uploads
+    files:
+      - name: general
+        label: Datos del negocio
+        file: src/content/settings/{{locale}}/general.yaml
+        i18n: true
+        fields:
+          - { name: nombre, label: Nombre del negocio, widget: string, i18n: duplicate }
+          - name: descripcion
+            label: Descripción corta
+            widget: text
+            i18n: true
+            maxlength: 160
+            hint: "Una o dos frases sobre el negocio. Aparece en el pie de página y en Google. Máximo 160 caracteres."
+          - { name: logo, label: Logo, widget: image, i18n: duplicate, required: false, hint: "PNG o SVG con fondo transparente. Si no subes uno, se muestra el nombre." }
+          - name: whatsapp
+            label: WhatsApp
+            widget: string
+            i18n: duplicate
+            hint: "Con indicativo del país y sin espacios. Ejemplo: +573001234567"
+            pattern: ['^\+\d{8,15}$', "Usa el formato +573001234567, sin espacios"]
+          - name: whatsapp_mensaje
+            label: Mensaje inicial de WhatsApp
+            widget: string
+            i18n: true
+            required: false
+            hint: "Texto que aparece escrito cuando el visitante abre el chat. Ejemplo: Hola, quiero más información"
+          - { name: email, label: Correo, widget: string, i18n: duplicate, required: false, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Escribe un correo válido"] }
+          - { name: direccion, label: Dirección, widget: string, i18n: duplicate, required: false }
+          - name: horarios
+            label: Horarios
+            widget: list
+            i18n: true
+            required: false
+            fields:
+              - { name: dias, label: Días, widget: string, i18n: true, hint: "Ejemplo: Lunes a viernes" }
+              - { name: horas, label: Horario, widget: string, i18n: true, hint: "Ejemplo: 8:00 a. m. – 6:00 p. m." }
+          - name: redes
+            label: Redes sociales
+            widget: list
+            i18n: duplicate
+            required: false
+            fields:
+              - name: red
+                label: Red
+                widget: select
+                i18n: duplicate
+                options:
+                  - { label: Instagram, value: instagram }
+                  - { label: Facebook, value: facebook }
+                  - { label: TikTok, value: tiktok }
+                  - { label: YouTube, value: youtube }
+                  - { label: X (Twitter), value: x }
+                  - { label: LinkedIn, value: linkedin }
+              - { name: url, label: Enlace, widget: string, i18n: duplicate, pattern: ['^https?://', "Pega el enlace completo, empezando por https://"] }
+          - { name: seo_imagen, label: Imagen para compartir, widget: image, i18n: duplicate, required: false, hint: "Se ve cuando alguien comparte el sitio en WhatsApp o redes. Horizontal, 1200 × 630 px." }
+
+      - name: navegacion
+        label: Menú
+        file: src/content/settings/{{locale}}/navegacion.yaml
+        i18n: true
+        fields:
+          - name: enlaces
+            label: Enlaces del menú
+            widget: list
+            i18n: true
+            fields:
+              - { name: texto, label: Texto, widget: string, i18n: true }
+              - name: destino
+                label: Destino
+                widget: string
+                i18n: duplicate
+                hint: "Una sección de la página (#planes) o un enlace completo (https://...)."
+                pattern: ['^(#|/|https?://)', "Empieza con #, / o https://"]
+          - { name: boton, label: Texto del botón de WhatsApp en el menú, widget: string, i18n: true, required: false, maxlength: 30, hint: "Déjalo vacío para no mostrar el botón." }
+
+  - name: pages
+    label: Páginas
+    i18n: true
+    media_folder: ../../../assets/uploads
+    files:
+      - name: home
+        label: Inicio
+        file: src/content/pages/{{locale}}/home.yaml
+        i18n: true
+        fields:
+          - name: seo
+            label: Google y redes
+            widget: object
+            i18n: true
+            required: false
+            collapsed: true
+            fields:
+              - { name: titulo, label: Título en Google, widget: string, i18n: true, required: false, maxlength: 60, hint: "Si lo dejas vacío, se usa el nombre del negocio." }
+              - { name: descripcion, label: Descripción en Google, widget: text, i18n: true, required: false, maxlength: 160, hint: "Si la dejas vacía, se usa la descripción corta del negocio." }
+              - { name: imagen, label: Imagen para compartir, widget: image, i18n: duplicate, required: false, hint: "Si la dejas vacía, se usa la imagen de la información general." }
+          - name: hero
+            label: Portada
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 60, hint: "Máximo 60 caracteres" }
+              - { name: subtitulo, label: Subtítulo, widget: text, i18n: true, required: false }
+              - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30, hint: "Máximo 30 caracteres" }
+              - { name: fondo, label: Imagen de fondo, widget: image, i18n: duplicate, hint: "Horizontal, mínimo 1600 px de ancho y máximo 5 MB" }
+              - { name: fondo_alt, label: Descripción de la imagen, widget: string, i18n: true, hint: "Describe la foto para personas que no pueden verla." }
+          - name: planes
+            label: Planes
+            widget: list
+            i18n: true
+            fields:
+              - { name: nombre, label: Nombre, widget: string, i18n: true }
+              - { name: precio, label: Precio, widget: number, i18n: duplicate, value_type: int, min: 0, hint: "Solo números, sin puntos ni signo $" }
+              - { name: destacado, label: ¿Destacado?, widget: boolean, i18n: duplicate, default: false }
+              - { name: beneficios, label: Beneficios, widget: list, i18n: true }

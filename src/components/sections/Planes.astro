@@ -1,0 +1,75 @@
+---
+// Example section. Each client gets its own sections; this one shows the pattern:
+// data from the CMS, fixed labels from the UI dictionary, theme tokens only.
+import { Check } from 'lucide-react';
+import { cn } from 'cn';
+import type { CollectionEntry } from 'astro:content';
+import { buttonVariants } from '@/components/ui/button';
+import { siteConfig } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  planes: CollectionEntry<'pages'>['data']['planes'];
+  ctaText: string;
+  whatsappUrl: string;
+}
+
+const { locale, planes, ctaText, whatsappUrl } = Astro.props;
+const ui = useTranslations(locale);
+const price = new Intl.NumberFormat(`${locale}-${siteConfig.region}`, {
+  style: 'currency',
+  currency: siteConfig.currency,
+  maximumFractionDigits: 0,
+});
+---
+
+<section id="planes" class="scroll-mt-16 px-6 py-20" aria-labelledby="planes-title">
+  <div class="mx-auto max-w-6xl">
+    <h2 id="planes-title" class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{ui.plansTitle}</h2>
+    <ul class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        planes.map((plan) => (
+          <li
+            class={cn(
+              'relative flex flex-col rounded-xl border p-6',
+              plan.destacado ? 'border-primary shadow-lg' : 'border-border',
+            )}
+          >
+            {plan.destacado && (
+              <span class="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
+                {ui.featured}
+              </span>
+            )}
+            <h3 class="font-heading text-xl font-semibold">{plan.nombre}</h3>
+            <p class="mt-2 text-3xl font-bold">{price.format(plan.precio)}</p>
+            <ul class="mt-6 flex-1 space-y-2 text-sm">
+              {plan.beneficios.map((beneficio) => (
+                <li class="flex items-start gap-2">
+                  <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                  {beneficio}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={buttonVariants({
+                variant: plan.destacado ? 'default' : 'outline',
+                size: 'lg',
+                className: 'mt-6 h-11 w-full',
+              })}
+            >
+              {ctaText}
+              <span class="sr-only">
+                — {plan.nombre} {ui.opensInNewTab}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

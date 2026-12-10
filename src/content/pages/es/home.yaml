@@ -1,0 +1,28 @@
+hero:
+  titulo: Lorem ipsum dolor sit amet CONSECTUR
+  subtitulo: Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+  cta: Lorem ipsum dolor
+  fondo: ../../../assets/uploads/hero-placeholder.png
+  fondo_alt: Imagen de ejemplo
+planes:
+  - nombre: Lorem
+    precio: 100000
+    destacado: false
+    beneficios:
+      - Lorem ipsum dolor sit amet
+      - Consectetur adipiscing elit
+  - nombre: Ipsum
+    precio: 250000
+    destacado: true
+    beneficios:
+      - Lorem ipsum dolor sit amet
+      - Consectetur adipiscing elit
+      - Sed do eiusmod tempor
+  - nombre: Dolor
+    precio: 400000
+    destacado: false
+    beneficios:
+      - Lorem ipsum dolor sit amet
+      - Consectetur adipiscing elit
+      - Sed do eiusmod tempor
+      - Incididunt ut labore
