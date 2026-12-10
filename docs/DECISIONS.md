@@ -87,3 +87,26 @@ Registro de decisiones técnicas. La más reciente va al final.
 ## D-014 · YAML: entrecomillar valores con ` #` (2026-12-09)
 - **Contexto:** en YAML, ` #` empieza un comentario. `direccion: Calle 10 # 20-30` se leía como "Calle 10".
 - **Decisión:** el contenido escrito a mano entrecomilla esos valores. Sveltia ya los entrecomilla al guardar desde el panel.
+
+## D-015 · Inglés como idioma por defecto (2026-12-09)
+- **Contexto:** la clienta está en Estados Unidos y el sitio Angular era inglés con opción de español.
+- **Decisión:** `locales = ['en', 'es']`, `defaultLocale = 'en'` en `src/i18n/config.ts` y en `config.yml`. El español vive en `/es/`. Los campos `duplicate` del panel se editan en inglés.
+- **Excepción a la regla del starter:** el texto que ven los visitantes es bilingüe (inglés primero), no solo español.
+
+## D-016 · `resolveLink` traduce las rutas del sitio (2026-12-09)
+- **Contexto:** el destino de un enlace del menú es `duplicate`: el mismo valor en todos los idiomas. `/about/` llevaba a la página en inglés también desde `/es/`.
+- **Decisión:** `resolveLink` antepone el prefijo del idioma a las rutas que empiezan con `/` (`/about/` → `/es/about/`). Los anclajes (`#services`) y las URL completas no cambian.
+
+## D-017 · `buttonVariants` fusiona clases con `cn` (2026-12-09)
+- **Contexto:** `buttonVariants({ className })` concatenaba sin resolver conflictos: `rounded-lg` ganaba a `rounded-full` y `h-9` a `h-12` según el orden del CSS (también en el 404).
+- **Decisión:** `buttonVariants` envuelve el `cva` con `cn`, igual que ya hacía `<Button>`.
+
+## D-018 · Fondo de constelación en canvas propio, sin tsParticles (2026-12-09)
+- **Contexto:** el sitio Angular usaba tsParticles (unos 60 KB de JS) para la red de cuadrados dorados, que es parte de la identidad.
+- **Decisión:** `components/sections/Constellation.astro`: canvas fijo con la misma densidad (100 estrellas en 1920 × 1080), líneas doradas, enlace al puntero con mouse, pausa con la pestaña oculta, se atenúa al hacer scroll y dibuja un cuadro fijo con `prefers-reduced-motion`.
+- **Contadores:** `Datos.astro` cuenta con `requestAnimationFrame` porque anima un número, no una propiedad CSS (D-009 no aplica).
+
+## D-019 · Hosting en el subdominio de Netlify (2026-12-09)
+- **Contexto:** no hay dominio propio. El sitio Angular ya está indexado en `marketing-code-studio.netlify.app` y ese enlace está en la bio de Instagram.
+- **Decisión:** `site` apunta a ese subdominio. `public/_redirects` manda `/home` (la portada de Angular) a `/` con 301; Netlify y Cloudflare Pages leen ese archivo. `/privacy-policy` conserva su URL.
+- **Pendiente:** conectar este repo al sitio de Netlify existente (build `npm run build`, salida `dist`). El login del panel (Additions) es independiente del hosting.
