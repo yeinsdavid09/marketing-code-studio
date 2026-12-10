@@ -15,9 +15,9 @@ Read `docs/PRD.md` before writing code, and `docs/DECISIONS.md` before changing 
 - Quote YAML values containing ` #` (D-014).
 - Sections are `.astro` components. Hydrate with React only what needs interaction, `client:visible` by default.
 - Respect `prefers-reduced-motion` in every animation.
-- Text the client or visitors see is in Spanish.
+- Visitors read English (default) and Spanish under `/es/` (D-015); CMS labels for the client are in Spanish.
 - Record ambiguous choices in `docs/DECISIONS.md`.
 
 ## Commands
-- `npm run dev` — dev server; the panel is at `/admin/`.
+- `npm run dev` — dev server; the panel is at `/admin/index.html` (the `[...locale]` route catches `/admin/` in dev only; production serves `/admin/`).
 - `npm run build` — fails if content does not match the schema.

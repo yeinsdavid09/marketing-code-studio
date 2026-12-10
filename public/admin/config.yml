@@ -9,9 +9,8 @@ backend:
   # Sign-in through Sveltia CMS Additions: editors use a username and password,
   # no GitHub account needed (D-007). One Additions Worker serves every client site.
   auth_type: additions
-  # Per client: the tenant URL that Additions returns, https://<worker>/t/<client-id>.
-  # The first site on a Worker can use the bare Worker URL. See docs/DESPLIEGUE.md.
-  base_url: https://sveltia-cms-additions.yeinsdavid09.workers.dev
+  # This client's tenant on the shared Additions Worker (docs/DESPLIEGUE.md, step 2).
+  base_url: https://sveltia-cms-additions.yeinsdavid09.workers.dev/t/marketing-code-studio
 
 # Uploads land in src/ so astro:assets can optimize them.
 media_folder: src/assets/uploads

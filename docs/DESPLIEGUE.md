@@ -57,6 +57,10 @@ En **Administración → Usuarios**: crear al cliente con rol `editor` y una con
 - Flujo completo probado: editar en el panel, commit, build de Cloudflare y cambio en vivo en 1 a 2 minutos.
 - El cliente hace commits en `main`: antes de trabajar en local, siempre `git pull`.
 
+## Marketing Code Studio (2026-12-09)
+- Tenant: `marketing-code-studio` → `base_url` `https://sveltia-cms-additions.yeinsdavid09.workers.dev/t/marketing-code-studio`.
+- Hosting: Netlify (D-019), no Cloudflare. Build `npm run build`, salida `dist`. El asistente del paso 5 se corre en `https://marketing-code-studio.netlify.app/admin/`.
+
 ## Pendiente
 - Si `localhost` necesita estar en los dominios permitidos para probar con login real (en local se puede usar el modo local).
 - Login por correo: es opcional. Necesita Resend o Postmark, o el plan pago de Cloudflare Email para enviar a cualquier dirección. Por ahora: usuario y contraseña.
