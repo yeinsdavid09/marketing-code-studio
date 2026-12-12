@@ -107,6 +107,7 @@ Registro de decisiones técnicas. La más reciente va al final.
 - **Contadores:** `Datos.astro` cuenta con `requestAnimationFrame` porque anima un número, no una propiedad CSS (D-009 no aplica).
 
 ## D-019 · Hosting en el subdominio de Netlify (2026-12-09)
+- **Reemplazada por D-022:** el sitio se publica en Cloudflare.
 - **Contexto:** no hay dominio propio. El sitio Angular ya está indexado en `marketing-code-studio.netlify.app` y ese enlace está en la bio de Instagram.
 - **Decisión:** `site` apunta a ese subdominio. `public/_redirects` manda `/home` (la portada de Angular) a `/` con 301; Netlify y Cloudflare Pages leen ese archivo. `/privacy-policy` conserva su URL.
 - **Pendiente:** conectar este repo al sitio de Netlify existente (build `npm run build`, salida `dist`). El login del panel (Additions) es independiente del hosting.
@@ -144,3 +145,9 @@ Registro de decisiones técnicas. La más reciente va al final.
   - Datos estructurados: `Service` por cada servicio y `AboutPage`. No hay `OfferCatalog` ni `FAQPage` porque el sitio no tiene planes ni preguntas frecuentes.
   - `llms.txt` suma los servicios y las páginas internas.
   - `scripts/motion.ts` lee todas las posiciones antes de escribir estilos, para no forzar un reflow por cada bloque. Conviene llevar esta mejora al template.
+
+## D-022 · Hosting en Cloudflare Workers, solo archivos estáticos (2026-12-11)
+- **Contexto:** el sitio está desplegado en `https://marketing-code-studio.yeinsdavid09.workers.dev`. Sin un `wrangler.jsonc` en el repo, `wrangler deploy` arma su propia configuración en cada build e instala la última versión de `@astrojs/cloudflare`. Las versiones nuevas de ese adaptador fallan cuando encuentran un `wrangler.jsonc`, y el deploy se rompe sin que cambie nada en el repo. Pasó en otro sitio del mismo template.
+- **Decisión:** `wrangler.jsonc` propio que solo publica `dist/`, sin `main` ni adaptador. `not_found_handling: "404-page"` sirve `404.html`. `site` apunta a la URL de Cloudflare, para que canonical, hreflang y sitemap no señalen al sitio Angular de Netlify. `_redirects` funciona igual en Workers.
+- **No hacer:** instalar `@astrojs/cloudflare` ni correr `cf migrate`: el sitio es estático y no los necesita.
+- **Pendiente:** el Angular viejo sigue publicado en `marketing-code-studio.netlify.app`. Conviene redirigirlo con 301 a la URL nueva y actualizar el enlace de la bio de Instagram. La política de privacidad también menciona la URL vieja.
