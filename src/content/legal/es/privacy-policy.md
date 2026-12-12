@@ -28,7 +28,7 @@ A los efectos de esta Política de Privacidad:
 - **Servicio** se refiere al Sitio Web.
 - **Proveedor del Servicio** significa cualquier persona natural o jurídica que procesa los datos en nombre de la Compañía. Se refiere a compañías o individuos terceros contratados por la Compañía para facilitar el Servicio, para proporcionar el Servicio en nombre de la Compañía, para realizar servicios relacionados con el Servicio o para asistir a la Compañía en analizar cómo se utiliza el Servicio.
 - **Datos de Uso** se refiere a datos recopilados automáticamente, generados por el uso del Servicio o desde la infraestructura del Servicio en sí (por ejemplo, la duración de una visita a la página).
-- **Sitio Web** se refiere a Marketing Code Studio, accesible desde [https://marketing-code-studio.netlify.app/](https://marketing-code-studio.netlify.app/)
+- **Sitio Web** se refiere a Marketing Code Studio, accesible desde [https://marketing-code-studio.yeinsdavid09.workers.dev/](https://marketing-code-studio.yeinsdavid09.workers.dev/)
 - **Usted** significa la persona que accede o usa el Servicio, o la compañía, u otra entidad legal en nombre de la cual dicha persona está accediendo o usando el Servicio, según sea aplicable.
 
 ## Recolección y Uso de Sus Datos Personales
@@ -88,4 +88,4 @@ Podemos actualizar nuestra Política de Privacidad de vez en cuando. Le notifica
 Si tiene alguna pregunta sobre esta Política de Privacidad, puede contactarnos:
 
 - Por correo electrónico: marketingcodestudio@gmail.com
-- Visitando esta página en nuestro sitio web: https://marketing-code-studio.netlify.app/
+- Visitando esta página en nuestro sitio web: https://marketing-code-studio.yeinsdavid09.workers.dev/
