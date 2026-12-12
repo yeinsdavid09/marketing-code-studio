@@ -110,3 +110,37 @@ Registro de decisiones técnicas. La más reciente va al final.
 - **Contexto:** no hay dominio propio. El sitio Angular ya está indexado en `marketing-code-studio.netlify.app` y ese enlace está en la bio de Instagram.
 - **Decisión:** `site` apunta a ese subdominio. `public/_redirects` manda `/home` (la portada de Angular) a `/` con 301; Netlify y Cloudflare Pages leen ese archivo. `/privacy-policy` conserva su URL.
 - **Pendiente:** conectar este repo al sitio de Netlify existente (build `npm run build`, salida `dist`). El login del panel (Additions) es independiente del hosting.
+
+## D-020 · Convenciones fijas de todos los sitios del desarrollador (2026-12-10)
+- **Contexto:** son pedidos que se repiten en cada proyecto nuevo. Quedan en el template para no tener que volver a pedirlos.
+- **Decisión:**
+  - **Derechos reservados centrados en mobile:** la barra inferior del footer va centrada (`text-center`) en mobile y dividida izquierda/derecha desde `sm`. En mobile lleva espacio inferior extra para que el botón flotante de WhatsApp no la tape.
+  - **Crédito del desarrollador** en el footer de todos los sitios: "Desarrollado por @yeinsdavidllano" / "Developed by @yeinsdavidllano", con enlace a `https://instagram.com/yeinsdavidllano` (sin la @). Está en `siteConfig.credit` (`src/config/site.ts`) y en `developedBy` (`src/i18n/ui.ts`). No se edita desde el panel.
+  - **Banderas en el selector de idioma:** España para `es` y Estados Unidos para `en`, junto al código. Son SVG en línea (`components/layout/Flag.astro`), no emojis, porque Windows no muestra las banderas emoji. Cada idioma se asocia a su bandera en `localeFlags` de `src/i18n/config.ts`. Para agregar un idioma, primero hay que dibujar su bandera en `Flag.astro`.
+- **Verificado:** en mobile (375 px) el texto queda centrado con márgenes iguales y el botón flotante no tapa el selector; en desktop las banderas aparecen en el header y en el footer.
+  - **Iconos en "Síguenos":** cada red social lleva un icono de línea al lado del nombre (`components/layout/SocialIcon.astro`), con el mismo estilo de los demás iconos del sitio (Lucide: trazo de 2 px, color del texto). No se usan los logos oficiales rellenos ni sus colores de marca, porque desentonan con el resto. Lucide ya no trae iconos de marcas, así que los trazos están copiados en el componente: Instagram, Facebook, YouTube y LinkedIn de versiones anteriores de Lucide (licencia ISC), X de Tabler Icons (MIT) y TikTok dibujado en el mismo estilo. Para sumar una red, hay que agregarla en `socialNetworks` (`content.config.ts`), en el `select` de `config.yml` y en `SocialIcon.astro`.
+
+## D-021 · Movimiento, iconos, accesibilidad y SEO estándar en todos los sitios (2026-12-11)
+- **Contexto:** muchos visitantes no reconocen que algo es clicable si no se mueve, y se pierden al explorar. En celular no existe el hover, así que los efectos al pasar el mouse no alcanzan.
+- **Decisión sobre movimiento:**
+  - Las secciones aparecen al hacer scroll: se agrega `data-reveal` a cada bloque o tarjeta, y los hermanos entran escalonados. Lo que está arriba de todo usa la clase `motion-enter`.
+  - Los botones de WhatsApp usan `CtaLink.astro`: icono, texto y flecha. Con `data-attention` un brillo recorre el botón y la flecha se mueve cada vez que entra en pantalla. Se usa en un solo botón destacado por grupo, para que no compitan.
+  - La portada termina con un enlace "Ver más" animado hacia la sección siguiente (`nextHref`).
+  - Las pistas se repiten 3 veces y paran antes de 5 segundos. WCAG 2.2.2 (nivel A) exige un control de pausa para lo que se mueve más tiempo, así que no deben ser infinitas.
+  - Son animaciones CSS (`styles/motion.css`) activadas por `scripts/motion.ts`. `motion/mini` queda para animaciones a medida de cada cliente (complementa D-009).
+  - El contenido nunca se oculta en el HTML, solo desde el script. Sin JavaScript, para los bots y con movimiento reducido, se ve todo.
+- **Decisión sobre iconos:** títulos de sección con `SectionHeading.astro` y su icono, e iconos de Lucide en listas, enlaces y botones. Son decorativos (`aria-hidden`) y acompañan al texto, no lo reemplazan.
+- **Decisión sobre SEO e IA:**
+  - `robots.txt` abierto a buscadores y bots de IA. No bloquea `/admin/`: esa página ya tiene `noindex`, y un bot necesita poder leerla para verlo.
+  - JSON-LD con el negocio, el sitio y las ofertas. Cada sección nueva agrega sus datos con `structuredData` de `Base.astro` (por ejemplo, `FAQPage`).
+  - `hreflang` incluye `x-default`. Las páginas `noindex` no llevan canonical ni hreflang.
+  - `llms.txt` generado desde el CMS. Es una propuesta sin adopción confirmada por los grandes buscadores: cuesta poco, pero lo que más pesa es el HTML estático y los datos estructurados.
+  - El build avisa si falta `site`, porque sin ese dato no hay canonical, hreflang, imagen para compartir ni sitemap.
+- **Adaptaciones en este sitio:**
+  - `CtaLink` recibe `channel` (`instagram` o `whatsapp`), porque el embudo tiene dos salidas. La pista de atención va en el botón de Instagram; el de WhatsApp solo la lleva si no hay Instagram.
+  - `SectionHeading` usa la tipografía y los colores del sitio, y acepta `centered` para el cierre.
+  - Los botones mantienen la forma de píldora. Las listas de "Qué incluye" mantienen los cuadrados dorados y los pasos del proceso, sus rombos numerados: son parte de la marca (D-018).
+  - La portada conserva sus animaciones (letras, entrada y foto que se inclina) y las cifras conservan el conteo. Ninguno de esos elementos lleva además `data-reveal`.
+  - Datos estructurados: `Service` por cada servicio y `AboutPage`. No hay `OfferCatalog` ni `FAQPage` porque el sitio no tiene planes ni preguntas frecuentes.
+  - `llms.txt` suma los servicios y las páginas internas.
+  - `scripts/motion.ts` lee todas las posiciones antes de escribir estilos, para no forzar un reflow por cada bloque. Conviene llevar esta mejora al template.

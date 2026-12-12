@@ -9,8 +9,9 @@ import Servicios from '@/components/sections/Servicios.astro';
 import Proceso from '@/components/sections/Proceso.astro';
 import Datos from '@/components/sections/Datos.astro';
 import Cierre from '@/components/sections/Cierre.astro';
-import { locales, localeSegment, type Locale } from '@/i18n/config';
+import { homePath, locales, localeSegment, type Locale } from '@/i18n/config';
 import { contactFrom } from '@/lib/contact';
+import { businessId } from '@/lib/structured-data';
 
 export const getStaticPaths = (() =>
   locales.map((locale) => ({
@@ -28,10 +29,32 @@ if (!settings || !home) {
 
 const { seo, hero, servicios, proceso, datos, cierre } = home.data;
 const contacto = contactFrom(settings.data);
+
+// One schema.org Service per service in the CMS. No OfferCatalog: this site has no prices.
+const services = servicios.items.map((servicio) => ({
+  '@type': 'Service',
+  name: servicio.nombre,
+  description: servicio.texto,
+  url: Astro.site && new URL(`${homePath(locale)}#${servicio.ancla}`, Astro.site).href,
+  provider: { '@id': businessId(Astro.site) },
+}));
 ---
 
-<Base locale={locale} title={seo?.titulo} description={seo?.descripcion ?? hero.subtitulo} image={seo?.imagen}>
-  <Hero locale={locale} nombre={settings.data.nombre} hero={hero} instagramUrl={contacto.instagramDm} whatsappUrl={contacto.whatsappUrl} />
+<Base
+  locale={locale}
+  title={seo?.titulo}
+  description={seo?.descripcion ?? hero.subtitulo}
+  image={seo?.imagen}
+  structuredData={services}
+>
+  <Hero
+    locale={locale}
+    nombre={settings.data.nombre}
+    hero={hero}
+    instagramUrl={contacto.instagramDm}
+    whatsappUrl={contacto.whatsappUrl}
+    nextHref="#services"
+  />
   <Servicios
     locale={locale}
     servicios={servicios}

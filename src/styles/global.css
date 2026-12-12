@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 /* Roboto Flex: the brand keeps Roboto, and the width axis (font-stretch 25%–151%) gives the display voice. */
 @import "@fontsource-variable/roboto-flex/standard.css";
+@import "./motion.css";
 
 @custom-variant dark (&:is(.dark *));
 

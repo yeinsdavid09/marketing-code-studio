@@ -11,6 +11,15 @@ export const localeNames: Record<Locale, string> = {
   en: 'English',
 };
 
+/** Countries with a flag in components/layout/Flag.astro. Add one there before using it here. */
+export type FlagCode = 'es' | 'us';
+
+/** Flag shown next to each language in the switcher: Spain for es, USA for en (D-020). */
+export const localeFlags: Record<Locale, FlagCode> = {
+  es: 'es',
+  en: 'us',
+};
+
 export function isLocale(value: string | undefined): value is Locale {
   return value !== undefined && (locales as readonly string[]).includes(value);
 }

@@ -3,8 +3,10 @@
 // original site), next to a photo that tilts with the pointer (the original used Atropos).
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { ChevronDown } from 'lucide-react';
 import ContactButtons from './ContactButtons.astro';
 import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -12,15 +14,18 @@ interface Props {
   hero: CollectionEntry<'pages'>['data']['hero'];
   instagramUrl?: string;
   whatsappUrl: string;
+  /** Anchor of the section below, for the "see more" hint. */
+  nextHref?: string;
 }
 
-const { locale, nombre, hero, instagramUrl, whatsappUrl } = Astro.props;
+const { locale, nombre, hero, instagramUrl, whatsappUrl, nextHref } = Astro.props;
+const ui = useTranslations(locale);
 const words = nombre.split(' ');
 let letterIndex = 0;
 ---
 
 <section id="inicio" class="relative">
-  <div class="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-6 pt-28 pb-16 lg:grid-cols-12 lg:gap-10 lg:pt-24">
+  <div class="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-6 pt-28 pb-24 lg:grid-cols-12 lg:gap-10 lg:pt-24">
     <div class="lg:col-span-7">
       <h1 class="wordmark font-display text-primary">
         <span class="sr-only">{nombre}</span>
@@ -77,6 +82,18 @@ let letterIndex = 0;
       </figure>
     </div>
   </div>
+  {
+    nextHref && (
+      <a
+        href={nextHref}
+        data-attention
+        class="absolute bottom-4 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors hover:text-primary"
+      >
+        {ui.scrollHint}
+        <ChevronDown aria-hidden="true" className="motion-nudge-y size-5 text-primary" />
+      </a>
+    )
+  }
 </section>
 
 <style>

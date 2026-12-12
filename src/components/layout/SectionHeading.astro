@@ -1,0 +1,27 @@
+---
+// Section title with an optional icon, so every section opens the same way (D-021).
+// Pass the icon in the `icon` slot: <Tag slot="icon" aria-hidden="true" className="size-5" />
+import { cn } from 'cn';
+
+interface Props {
+  /** Id for the section's aria-labelledby. */
+  id: string;
+  /** Centered sections stack the icon over the title. */
+  centered?: boolean;
+  /** Title size and color, when the section does not use the default ones. */
+  titleClass?: string;
+}
+
+const { id, centered = false, titleClass } = Astro.props;
+---
+
+<div class:list={['flex gap-4', centered ? 'flex-col items-center' : 'max-w-2xl items-start']} data-reveal>
+  {
+    Astro.slots.has('icon') && (
+      <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary sm:size-12">
+        <slot name="icon" />
+      </span>
+    )
+  }
+  <h2 id={id} class={cn('font-display min-w-0 text-4xl text-foreground sm:text-5xl', titleClass)}><slot /></h2>
+</div>

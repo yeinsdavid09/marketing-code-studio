@@ -9,6 +9,7 @@ import Pilares from '@/components/sections/about/Pilares.astro';
 import Cierre from '@/components/sections/Cierre.astro';
 import { locales, localeSegment, type Locale } from '@/i18n/config';
 import { contactFrom } from '@/lib/contact';
+import { businessId, websiteId } from '@/lib/structured-data';
 
 export const getStaticPaths = (() =>
   locales.map((locale) => ({
@@ -26,9 +27,24 @@ if (!settings || !home || !about) {
 }
 
 const { seo, cabecera, pilares } = about.data;
+const aboutPage = {
+  '@type': 'AboutPage',
+  name: seo?.titulo ?? cabecera.titulo,
+  description: seo?.descripcion,
+  url: Astro.site && new URL(Astro.url.pathname, Astro.site).href,
+  inLanguage: locale,
+  isPartOf: { '@id': websiteId(Astro.site) },
+  mainEntity: { '@id': businessId(Astro.site) },
+};
 ---
 
-<Base locale={locale} title={seo?.titulo ?? cabecera.titulo} description={seo?.descripcion} image={seo?.imagen}>
+<Base
+  locale={locale}
+  title={seo?.titulo ?? cabecera.titulo}
+  description={seo?.descripcion}
+  image={seo?.imagen}
+  structuredData={[aboutPage]}
+>
   <Cabecera cabecera={cabecera} />
   <Pilares pilares={pilares} />
   <Cierre locale={locale} cierre={home.data.cierre} contacto={contactFrom(settings.data)} />

@@ -4,10 +4,10 @@
 // with a few lines of JS instead of a React island.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { ChevronRight, Menu, X } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
+import CtaLink from './CtaLink.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import SocialIcon from './SocialIcon.astro';
 import { homePath, type Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -45,7 +45,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
             <li>
               <a
                 href={link.href}
-                class="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                class="relative inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary hover:text-foreground hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-safe:after:transition-transform"
                 {...(isExternal(link.href) && { target: '_blank', rel: 'noopener noreferrer' })}
               >
                 {link.texto}
@@ -60,11 +60,9 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       <LanguageSwitcher locale={locale} />
       {
         ctaText && (
-          <a href={ctaUrl} target="_blank" rel="noopener noreferrer" class={buttonVariants({ size: 'lg', className: 'h-10 rounded-full px-4' })}>
-            {ctaChannel === 'instagram' ? <SocialIcon red="instagram" class="size-4" /> : <MessageCircle aria-hidden="true" />}
+          <CtaLink locale={locale} href={ctaUrl} channel={ctaChannel} attention={false} class="h-10 max-lg:[&_.motion-nudge-x]:hidden max-lg:gap-1.5">
             {ctaText}
-            <span class="sr-only">{ui.opensInNewTab}</span>
-          </a>
+          </CtaLink>
         )
       }
     </div>
@@ -103,11 +101,15 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
             <li>
               <a
                 href={link.href}
-                class="flex min-h-12 items-center border-b border-border text-lg"
+                class="group flex min-h-12 items-center justify-between border-b border-border text-lg"
                 data-menu-link
                 {...(isExternal(link.href) && { target: '_blank', rel: 'noopener noreferrer' })}
               >
                 {link.texto}
+                <ChevronRight
+                  aria-hidden="true"
+                  className="size-5 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                />
               </a>
             </li>
           ))
@@ -119,16 +121,9 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       <LanguageSwitcher locale={locale} />
       {
         ctaText && (
-          <a
-            href={ctaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class={buttonVariants({ size: 'lg', className: 'h-12 w-full rounded-full text-base' })}
-          >
-            {ctaChannel === 'instagram' ? <SocialIcon red="instagram" class="size-5" /> : <MessageCircle aria-hidden="true" />}
+          <CtaLink locale={locale} href={ctaUrl} channel={ctaChannel} class="h-12 w-full text-base">
             {ctaText}
-            <span class="sr-only">{ui.opensInNewTab}</span>
-          </a>
+          </CtaLink>
         )
       }
     </div>

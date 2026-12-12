@@ -10,9 +10,10 @@ import Footer from '@/components/layout/Footer.astro';
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat.astro';
 import Constellation from '@/components/sections/Constellation.astro';
 import { siteConfig } from '@/config/site';
-import { locales, localizePath, resolveLink, type Locale } from '@/i18n/config';
+import { defaultLocale, locales, localizePath, resolveLink, type Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { contactFrom } from '@/lib/contact';
+import { businessId, websiteId } from '@/lib/structured-data';
 
 interface Props {
   locale: Locale;
@@ -21,9 +22,11 @@ interface Props {
   description?: string;
   image?: ImageMetadata;
   noindex?: boolean;
+  /** Extra schema.org nodes for this page (services, FAQ...). Link them to the business with businessId. */
+  structuredData?: Record<string, unknown>[];
 }
 
-const { locale, title, description, image, noindex = false } = Astro.props;
+const { locale, title, description, image, noindex = false, structuredData = [] } = Astro.props;
 
 const settingsEntry = await getEntry('settings', `${locale}/general`);
 const navigationEntry = await getEntry('navigation', `${locale}/navegacion`);
@@ -46,25 +49,38 @@ const links = navigation.enlaces.map((link) => ({ texto: link.texto, href: resol
 
 // Absolute URLs (canonical, hreflang, og:image) need `site` in astro.config.mjs.
 const site = Astro.site;
-const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+// A noindex page must not claim a canonical URL or translations.
+const canonical = site && !noindex ? new URL(Astro.url.pathname, site).href : undefined;
 const shareImageSource = image ?? settings.seo_imagen;
 const shareImage =
   site && shareImageSource
     ? new URL((await getImage({ src: shareImageSource, width: 1200, format: 'jpg' })).src, site).href
     : undefined;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const logoUrl = site && settings.logo ? new URL(settings.logo.src, site).href : undefined;
+
+const business = {
   '@type': siteConfig.schemaType,
+  '@id': businessId(site),
   name: settings.nombre,
   description: settings.descripcion,
   url: site?.href,
   image: shareImage,
+  logo: logoUrl,
   telephone: settings.whatsapp,
   email: settings.email,
   address: settings.direccion,
   sameAs: settings.redes?.map((red) => red.url),
 };
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId(site),
+  name: settings.nombre,
+  url: site?.href,
+  inLanguage: [...locales],
+  publisher: { '@id': businessId(site) },
+};
+const jsonLd = { '@context': 'https://schema.org', '@graph': [business, website, ...structuredData] };
 // Escape "<" so content can never close the script tag.
 const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
@@ -79,10 +95,15 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {
-      site &&
+      canonical &&
         locales.map((alt) => (
           <link rel="alternate" hreflang={alt} href={new URL(localizePath(Astro.url.pathname, alt), site).href} />
         ))
+    }
+    {
+      canonical && (
+        <link rel="alternate" hreflang="x-default" href={new URL(localizePath(Astro.url.pathname, defaultLocale), site).href} />
+      )
     }
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={settings.nombre} />
@@ -116,5 +137,8 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     </main>
     <Footer locale={locale} settings={settings} whatsappUrl={whatsappUrl} />
     <WhatsAppFloat locale={locale} whatsappUrl={whatsappUrl} />
+    <script>
+      import '@/scripts/motion';
+    </script>
   </body>
 </html>

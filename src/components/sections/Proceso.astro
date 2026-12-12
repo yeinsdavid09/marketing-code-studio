@@ -2,6 +2,8 @@
 // How we work: a real sequence, so the steps are numbered and joined by a gold line,
 // like stars in the constellation. Horizontal on desktop, vertical on mobile.
 import type { CollectionEntry } from 'astro:content';
+import { Route } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 
 interface Props {
   proceso: CollectionEntry<'pages'>['data']['proceso'];
@@ -10,14 +12,17 @@ interface Props {
 const { proceso } = Astro.props;
 ---
 
-<section id="process" class="relative scroll-mt-16 border-y border-border bg-background/70 py-24 backdrop-blur-[2px] sm:py-28">
+<section id="process" aria-labelledby="process-title" class="relative scroll-mt-16 border-y border-border bg-background/70 py-24 backdrop-blur-[2px] sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <h2 class="max-w-2xl font-display text-4xl text-foreground sm:text-5xl">{proceso.titulo}</h2>
+    <SectionHeading id="process-title">
+      <Route slot="icon" aria-hidden="true" className="size-5 sm:size-6" />
+      {proceso.titulo}
+    </SectionHeading>
 
     <ol class="steps relative mt-16 grid gap-10 lg:grid-cols-4 lg:gap-8">
       {
         proceso.pasos.map((paso, index) => (
-          <li class="step relative pl-14 lg:pl-0 lg:pt-16">
+          <li data-reveal class="step relative pl-14 lg:pl-0 lg:pt-16">
             <span
               class="absolute top-0 left-0 flex size-9 rotate-45 items-center justify-center border border-primary bg-background"
               aria-hidden="true"

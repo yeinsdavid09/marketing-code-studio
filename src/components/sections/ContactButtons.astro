@@ -1,11 +1,8 @@
 ---
 // The funnel's two exits: an Instagram direct message (primary) and a WhatsApp chat.
-import { MessageCircle } from 'lucide-react';
 import { cn } from 'cn';
-import { buttonVariants } from '@/components/ui/button';
-import SocialIcon from '@/components/layout/SocialIcon.astro';
+import CtaLink from '@/components/layout/CtaLink.astro';
 import type { Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -13,32 +10,32 @@ interface Props {
   instagramText: string;
   whatsappUrl: string;
   whatsappText: string;
+  /** Extra context for screen readers when the same buttons repeat on the page. */
+  srContext?: string;
   class?: string;
 }
 
-const { locale, instagramUrl, instagramText, whatsappUrl, whatsappText, class: className } = Astro.props;
-const ui = useTranslations(locale);
-const shape = 'h-12 gap-2.5 rounded-full px-6 text-base';
+const { locale, instagramUrl, instagramText, whatsappUrl, whatsappText, srContext, class: className } = Astro.props;
+const shape = 'h-12 text-base';
 ---
 
 <div class={cn('flex flex-wrap items-center gap-3', className)}>
   {
     instagramUrl && (
-      <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class={buttonVariants({ className: cn(shape, 'hover:bg-gold-bright') })}>
-        <SocialIcon red="instagram" class="size-5" />
+      <CtaLink locale={locale} href={instagramUrl} channel="instagram" srContext={srContext} class={cn(shape, 'hover:bg-gold-bright')}>
         {instagramText}
-        <span class="sr-only">{ui.opensInNewTab}</span>
-      </a>
+      </CtaLink>
     )
   }
-  <a
+  {/* One attention hint per group: WhatsApp only gets it when there is no Instagram button. */}
+  <CtaLink
+    locale={locale}
     href={whatsappUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    class={buttonVariants({ variant: 'outline', className: cn(shape, 'border-primary/50 bg-background/60 hover:border-primary hover:bg-primary/10') })}
+    variant="outline"
+    attention={!instagramUrl}
+    srContext={srContext}
+    class={cn(shape, 'border-primary/50 bg-background/60 hover:border-primary hover:bg-primary/10')}
   >
-    <MessageCircle aria-hidden="true" className="size-5" />
     {whatsappText}
-    <span class="sr-only">{ui.opensInNewTab}</span>
-  </a>
+  </CtaLink>
 </div>

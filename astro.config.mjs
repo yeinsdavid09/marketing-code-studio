@@ -16,6 +16,14 @@ export default defineConfig({
   output: 'static',
   integrations: [
     react(),
+    {
+      name: 'warn-missing-site',
+      hooks: {
+        'astro:config:done': ({ config, logger }) => {
+          if (!config.site) logger.warn('`site` is not set: no canonical, hreflang, og:image or sitemap. Set it before delivery.');
+        },
+      },
+    },
     sitemap({
       i18n: {
         defaultLocale,

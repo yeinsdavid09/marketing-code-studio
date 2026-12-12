@@ -7,4 +7,9 @@ export const siteConfig = {
   currency: 'USD',
   /** BCP 47 region used to format numbers and prices together with the page language. */
   region: 'US',
+  /** Developer credit shown in every site's footer (D-020). Same for all clients. */
+  credit: {
+    handle: 'yeinsdavidllano',
+    url: 'https://instagram.com/yeinsdavidllano',
+  },
 } as const;

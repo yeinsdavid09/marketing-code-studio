@@ -1,0 +1,94 @@
+/*
+  Shared motion (D-021). Everything sits inside `prefers-reduced-motion: no-preference`.
+  Attention hints run 3 times and stop before 5 seconds: WCAG 2.2.2 requires a pause
+  control for anything that moves longer than that. Do not make them infinite.
+*/
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Plays on first paint, without JS. For content above the fold. */
+  .motion-enter,
+  [data-reveal='shown'] {
+    animation: motion-enter 0.6s ease-out backwards;
+    animation-delay: var(--motion-delay, 0ms);
+  }
+
+  [data-reveal='pending'] {
+    opacity: 0;
+  }
+
+  /* Call to action: a light sweep over the button while its arrow nudges forward. */
+  .cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, currentColor 18%, transparent) 50%, transparent 70%);
+    translate: -100% 0;
+  }
+
+  [data-attention='on'].cta::after {
+    animation: motion-sweep 1.5s ease-in-out 0.6s 3;
+  }
+
+  [data-attention='on'] .motion-nudge-x {
+    animation: motion-nudge-x 1.5s ease-in-out 0.6s 3;
+  }
+
+  [data-attention='on'] .motion-nudge-y {
+    animation: motion-nudge-y 1.5s ease-in-out 0.6s 3;
+  }
+
+  [data-attention='on'] .motion-ring {
+    animation: motion-ring 1.5s ease-out 0.6s 3;
+  }
+}
+
+.motion-ring {
+  opacity: 0;
+}
+
+@keyframes motion-enter {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes motion-sweep {
+  60%,
+  100% {
+    translate: 100% 0;
+  }
+}
+
+@keyframes motion-nudge-x {
+  30% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: none;
+  }
+}
+
+@keyframes motion-nudge-y {
+  30% {
+    transform: translateY(6px);
+  }
+  60% {
+    transform: none;
+  }
+}
+
+@keyframes motion-ring {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.6;
+  }
+}

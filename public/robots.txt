@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin/
-
-Sitemap: https://marketing-code-studio.netlify.app/sitemap-index.xml

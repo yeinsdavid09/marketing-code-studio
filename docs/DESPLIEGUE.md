@@ -59,9 +59,16 @@ En **Administración → Usuarios**: crear al cliente con rol `editor` y una con
 
 ## Marketing Code Studio (2026-12-09)
 - Tenant: `marketing-code-studio` → `base_url` `https://sveltia-cms-additions.yeinsdavid09.workers.dev/t/marketing-code-studio`.
-- Hosting: Netlify (D-019), no Cloudflare. Build `npm run build`, salida `dist`. El asistente del paso 5 se corre en `https://marketing-code-studio.netlify.app/admin/`.
+- Hosting: Cloudflare Workers (D-022), configurado en `wrangler.jsonc`. El asistente del paso 5 se corre en `https://marketing-code-studio.yeinsdavid09.workers.dev/admin/`.
 
 ## Pendiente
 - Si `localhost` necesita estar en los dominios permitidos para probar con login real (en local se puede usar el modo local).
 - Login por correo: es opcional. Necesita Resend o Postmark, o el plan pago de Cloudflare Email para enviar a cualquier dirección. Por ahora: usuario y contraseña.
 - CSP en `/admin` (checklist de seguridad de Additions; revisar en la F3 con `claude-security`).
+
+## SEO e IA: revisar antes de entregar
+1. `site` configurado en `astro.config.mjs` con el dominio final. Si falta, el build muestra un aviso.
+2. `/robots.txt`, `/llms.txt` y `/sitemap-index.xml` responden en producción.
+3. En Cloudflare, cuando haya dominio propio: **Security > Settings**, filtrar por **Bot traffic** y abrir **AI Crawler and Agent access policies**. Las tres políticas (Search, Agents, Training) deben estar en **Allow**. Es el valor por defecto en dominios nuevos, pero si alguien lo cambia, los asistentes de IA dejan de leer el sitio y Cloudflare puede agregar reglas al `robots.txt` ([documentación](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/)).
+4. Dar de alta el sitio en Google Search Console y Bing Webmaster Tools, y enviar el sitemap.
+5. Crear o completar el Perfil de Empresa en Google del cliente, con el mismo nombre, teléfono y dirección que el sitio.

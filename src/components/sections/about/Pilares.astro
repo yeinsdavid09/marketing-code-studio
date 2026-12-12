@@ -1,6 +1,8 @@
 ---
 // What drives us: the three pillars from the original site, with its gold icons.
 import type { CollectionEntry } from 'astro:content';
+import { Compass } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import flask from '@/assets/icons/flask.svg';
 import leadership from '@/assets/icons/leadership.svg';
 import target from '@/assets/icons/target.svg';
@@ -13,13 +15,16 @@ const { pilares } = Astro.props;
 const icons = { flask, leadership, target } as const;
 ---
 
-<section class="relative border-y border-border bg-background/70 py-24 backdrop-blur-[2px] sm:py-28">
+<section aria-labelledby="pillars-title" class="relative border-y border-border bg-background/70 py-24 backdrop-blur-[2px] sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <h2 class="max-w-2xl font-display text-4xl text-foreground sm:text-5xl">{pilares.titulo}</h2>
+    <SectionHeading id="pillars-title">
+      <Compass slot="icon" aria-hidden="true" className="size-5 sm:size-6" />
+      {pilares.titulo}
+    </SectionHeading>
     <ul class="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
       {
         pilares.items.map((pilar) => (
-          <li>
+          <li data-reveal>
             <img src={icons[pilar.icono].src} alt="" width="64" height="64" class="-ml-2 size-16" loading="lazy" />
             <h3 class="mt-4 text-2xl font-semibold text-primary" style="font-stretch: 115%;">
               {pilar.titulo}

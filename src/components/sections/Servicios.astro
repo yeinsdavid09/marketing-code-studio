@@ -3,8 +3,9 @@
 // own Instagram and WhatsApp buttons; the WhatsApp chat opens with that service's message.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { Workflow } from 'lucide-react';
+import { Layers, Workflow } from 'lucide-react';
 import ContactButtons from './ContactButtons.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import chart from '@/assets/icons/chart.svg';
 import share from '@/assets/icons/share.svg';
 import computer from '@/assets/icons/computer.svg';
@@ -28,18 +29,21 @@ const ui = useTranslations(locale);
 const icons = { chart, share, computer } as const;
 ---
 
-<section id="services" class="relative py-24 sm:py-32">
+<section id="services" aria-labelledby="services-title" class="relative py-24 sm:py-32">
   <div class="mx-auto max-w-6xl px-6">
     <header class="max-w-2xl">
-      <h2 class="font-display text-4xl text-foreground sm:text-5xl">{servicios.titulo}</h2>
-      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{servicios.intro}</p>
+      <SectionHeading id="services-title">
+        <Layers slot="icon" aria-hidden="true" className="size-5 sm:size-6" />
+        {servicios.titulo}
+      </SectionHeading>
+      <p data-reveal class="mt-5 text-lg leading-relaxed text-muted-foreground">{servicios.intro}</p>
     </header>
 
     <div class="mt-20 space-y-24 sm:space-y-32">
       {
         servicios.items.map((servicio, index) => (
           <article id={servicio.ancla} class="grid scroll-mt-24 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div class:list={['lg:col-span-6', index % 2 === 1 && 'lg:order-2']}>
+            <div data-reveal class:list={['lg:col-span-6', index % 2 === 1 && 'lg:order-2']}>
               <Image
                 src={servicio.imagen}
                 alt={servicio.imagen_alt}
@@ -48,7 +52,7 @@ const icons = { chart, share, computer } as const;
                 class="aspect-[4/3] w-full rounded-2xl border border-primary/25 object-cover"
               />
             </div>
-            <div class:list={['lg:col-span-6', index % 2 === 1 && 'lg:order-1']}>
+            <div data-reveal class:list={['lg:col-span-6', index % 2 === 1 && 'lg:order-1']}>
               {servicio.icono === 'workflow' ? (
                 <Workflow aria-hidden="true" className="size-12 text-primary" strokeWidth={1.5} />
               ) : (
@@ -77,6 +81,7 @@ const icons = { chart, share, computer } as const;
                 instagramText={ctaInstagram}
                 whatsappUrl={whatsappLink(whatsappNumber, servicio.mensaje_whatsapp)}
                 whatsappText={ctaWhatsapp}
+                srContext={servicio.nombre}
               />
             </div>
           </article>

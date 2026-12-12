@@ -1,10 +1,12 @@
 ---
 // Closing call to action, shared by the home and about pages: the end of the funnel.
 import type { CollectionEntry } from 'astro:content';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, Rocket } from 'lucide-react';
 import ContactButtons from './ContactButtons.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import SocialIcon from '@/components/layout/SocialIcon.astro';
 import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
 import type { Contact } from '@/lib/contact';
 
 interface Props {
@@ -15,26 +17,33 @@ interface Props {
 
 const { locale, cierre, contacto } = Astro.props;
 const { instagramDm, instagramHandle, instagramProfile, whatsappUrl, email, direccion } = contacto;
+const ui = useTranslations(locale);
 ---
 
-<section id="contact" class="relative scroll-mt-16 py-28 sm:py-36">
+<section id="contact" aria-labelledby="contact-title" class="relative scroll-mt-16 py-28 sm:py-36">
   <div class="mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
-    <h2 class="font-display text-4xl text-primary sm:text-6xl">{cierre.titulo}</h2>
-    <p class="mt-6 max-w-xl text-lg leading-relaxed text-foreground/85">{cierre.texto}</p>
-    <ContactButtons
-      class="mt-10 justify-center"
-      locale={locale}
-      instagramUrl={instagramDm}
-      instagramText={cierre.cta_instagram}
-      whatsappUrl={whatsappUrl}
-      whatsappText={cierre.cta_whatsapp}
-    />
-    <ul class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm text-muted-foreground">
+    <SectionHeading id="contact-title" centered titleClass="text-primary sm:text-6xl">
+      <Rocket slot="icon" aria-hidden="true" className="size-5 sm:size-6" />
+      {cierre.titulo}
+    </SectionHeading>
+    <p data-reveal class="mt-6 max-w-xl text-lg leading-relaxed text-foreground/85">{cierre.texto}</p>
+    <div data-reveal class="mt-10">
+      <ContactButtons
+        class="justify-center"
+        locale={locale}
+        instagramUrl={instagramDm}
+        instagramText={cierre.cta_instagram}
+        whatsappUrl={whatsappUrl}
+        whatsappText={cierre.cta_whatsapp}
+      />
+    </div>
+    <ul data-reveal class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm text-muted-foreground">
       {
         instagramHandle && instagramProfile && (
           <li>
             <a href={instagramProfile} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 hover:text-foreground">
-              <SocialIcon red="instagram" class="size-4" />@{instagramHandle}
+              <SocialIcon network="instagram" />@{instagramHandle}
+              <span class="sr-only">{ui.opensInNewTab}</span>
             </a>
           </li>
         )

@@ -2,7 +2,10 @@
 // Why choose us: the original site's four figures, counting up once when they scroll into
 // view (it used ngx-animated-counter). The final number is in the HTML for search engines,
 // for no-JS visitors and for reduced motion.
+// The figures already animate by counting, so they are not revealed on scroll too (D-021).
 import type { CollectionEntry } from 'astro:content';
+import { TrendingUp } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
 
 interface Props {
@@ -16,11 +19,14 @@ const format = (value: number) =>
   new Intl.NumberFormat(locale, { minimumFractionDigits: decimals(value), maximumFractionDigits: decimals(value) }).format(value);
 ---
 
-<section id="why-us" class="relative py-24 sm:py-32">
+<section id="why-us" aria-labelledby="why-us-title" class="relative py-24 sm:py-32">
   <div class="mx-auto max-w-6xl px-6">
     <div class="max-w-2xl">
-      <h2 class="font-display text-4xl text-foreground sm:text-5xl">{datos.titulo}</h2>
-      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{datos.intro}</p>
+      <SectionHeading id="why-us-title">
+        <TrendingUp slot="icon" aria-hidden="true" className="size-5 sm:size-6" />
+        {datos.titulo}
+      </SectionHeading>
+      <p data-reveal class="mt-5 text-lg leading-relaxed text-muted-foreground">{datos.intro}</p>
     </div>
 
     <dl class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
